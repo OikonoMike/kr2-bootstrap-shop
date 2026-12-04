@@ -1039,16 +1039,28 @@ button {
   border-bottom: 0;
 }
 
-.compare-table .is-diff {
-  background: #fff8ea;
+.compare-table .is-best {
+  background: #eaf7ee;
+  color: #0f6b2b;
+  font-weight: 650;
+  box-shadow: inset 3px 0 0 #127a2a;
 }
 
-.compare-table .is-diff::after {
-  content: "отличается";
-  display: block;
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--amber);
+.compare-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.compare-legend__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: #eaf7ee;
+  box-shadow: inset 3px 0 0 #127a2a;
 }
 
 /* Forms */
