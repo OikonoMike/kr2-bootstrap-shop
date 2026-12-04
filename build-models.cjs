@@ -26,6 +26,22 @@ const PRICES = {
 
 const money = (value) => value.toLocaleString('ru-RU').replace(/\u00A0/g, ' ');
 
+const TAX_RATES = [
+  { limit: 100, rate: 12 },
+  { limit: 125, rate: 25 },
+  { limit: 150, rate: 35 },
+  { limit: 175, rate: 45 },
+  { limit: 200, rate: 50 },
+  { limit: 225, rate: 65 },
+  { limit: 250, rate: 75 },
+  { limit: Infinity, rate: 150 }
+];
+
+const taxFor = (power) => {
+  const row = TAX_RATES.find((item) => power <= item.limit);
+  return money(Math.round(power * row.rate));
+};
+
 const sprite = `<svg class="svg-sprite" aria-hidden="true" focusable="false">
     <symbol id="body-sedan" viewBox="0 0 160 64">
       <path d="M6 48 L8 41 C9 37 13 36 20 35 L36 32 C44 31 50 31 58 31 L86 21 C91 19 99 19 105 22 L124 31 L146 35 C151 36 154 39 154 44 L154 48 Z" fill="rgba(255,255,255,.14)" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
@@ -148,6 +164,7 @@ const engineRows = (model) => model.engines
                   <td>${engine.power} л.с.</td>
                   <td>${engine.fuel}</td>
                   <td>${engine.consumption.toFixed(1)} л</td>
+                  <td>${taxFor(engine.power)} ₽</td>
                 </tr>`)
   .join('\n');
 
@@ -182,8 +199,8 @@ if (!fs.existsSync(pagesDir)) {
 
 for (const model of models) {
   const [min, max] = PRICES[model.id];
-  const firstEngine = model.engines[0];
-  const lastEngine = model.engines[model.engines.length - 1];
+  const firstEngine = model.engines.reduce((min, item) => (item.power < min.power ? item : min), model.engines[0]);
+  const lastEngine = model.engines.reduce((max, item) => (item.power > max.power ? item : max), model.engines[0]);
   const html = `<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -234,6 +251,7 @@ for (const model of models) {
                 <div><dt>Моторов в базе</dt><dd>${model.engines.length}</dd></div>
                 <div><dt>Мест</dt><dd>${model.seats}</dd></div>
               </dl>
+              ${model.note ? `<p class="model-note">${model.note}</p>` : ''}
               <div class="model-price">
                 <p class="model-price__label">Ориентировочная цена на вторичке</p>
                 <p class="model-price__value">${money(min)} – ${money(max)} ₽</p>
@@ -273,6 +291,7 @@ for (const model of models) {
                   <th scope="col">Мощность</th>
                   <th scope="col">Топливо</th>
                   <th scope="col">Расход</th>
+                  <th scope="col">Налог в год</th>
                 </tr>
               </thead>
               <tbody>

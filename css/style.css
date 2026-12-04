@@ -1711,6 +1711,16 @@ textarea.input {
   text-align: right;
 }
 
+.model-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--amber);
+  border-radius: 0 8px 8px 0;
+  background: #fff9ee;
+  font-size: 14px;
+  color: #6b4a00;
+}
+
 .model-price {
   margin-top: 18px;
   padding: 16px;
