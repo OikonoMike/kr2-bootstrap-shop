@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Личный кабинет АвтоГид: избранные модели, сохранённые сравнения, история просмотров и личные заметки.">
+  <title>Личный кабинет — АвтоГид</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <img class="logo__icon" src="favicon.svg" alt="" width="34" height="34">
+        <span class="logo__name">Авто<span>Гид</span></span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Главная</a></li>
+          <li><a class="nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="nav__link" href="reviews.html">Обзоры</a></li>
+          <li><a class="nav__link" href="compare.html">Сравнение</a></li>
+          <li><a class="nav__link" href="calculator.html">Калькулятор</a></li>
+          <li><a class="nav__link nav__link--active" href="account.html">Кабинет</a></li>
+          <li><a class="nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <button class="icon-btn" type="button" aria-label="Поиск по сайту">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm" href="quiz.html">Подобрать авто</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <ul class="breadcrumbs">
+          <li><a href="index.html">Главная</a></li>
+          <li>Личный кабинет</li>
+        </ul>
+        <h1 class="page-head__title">Личный кабинет</h1>
+        <p class="page-head__lead">Избранные модели, сохранённые сравнения и заметки. Данные хранятся в браузере — вход демонстрационный, пароль никуда не отправляется.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="account-grid">
+          <div>
+            <nav class="tabs" aria-label="Разделы кабинета">
+              <ul class="tabs__list">
+                <li><a class="tabs__link tabs__link--active" href="account.html">Избранное (3)</a></li>
+                <li><a class="tabs__link" href="account.html">Сравнения (1)</a></li>
+                <li><a class="tabs__link" href="account.html">История (4)</a></li>
+              </ul>
+            </nav>
+
+            <div class="saved-list">
+              <article class="saved-item">
+                <div class="saved-item__main">
+                  <h2 class="saved-item__title">Nissan Qashqai</h2>
+                  <p class="saved-item__meta">Кроссовер · 2014–2021 · 144 л.с.</p>
+                  <p class="saved-item__note">Посмотреть отзывы про вариатор и заднюю подвеску.</p>
+                </div>
+                <div class="card__actions" style="padding:0">
+                  <a class="btn btn--ghost btn--sm" href="catalog.html">К модели</a>
+                  <button class="btn btn--ghost btn--sm" type="button">Убрать</button>
+                </div>
+              </article>
+
+              <article class="saved-item">
+                <div class="saved-item__main">
+                  <h2 class="saved-item__title">Skoda Octavia</h2>
+                  <p class="saved-item__meta">Лифтбек · 2013–2020 · 150 л.с.</p>
+                  <p class="saved-item__note">Сравнить 1.4 TSI и 1.6 MPI по стоимости обслуживания.</p>
+                </div>
+                <div class="card__actions" style="padding:0">
+                  <a class="btn btn--ghost btn--sm" href="catalog.html">К модели</a>
+                  <button class="btn btn--ghost btn--sm" type="button">Убрать</button>
+                </div>
+              </article>
+
+              <article class="saved-item">
+                <div class="saved-item__main">
+                  <h2 class="saved-item__title">Zeekr 9X Hyper</h2>
+                  <p class="saved-item__meta">Гибридный SUV · 2025 — н. в. · 1400 л.с.</p>
+                </div>
+                <div class="card__actions" style="padding:0">
+                  <a class="btn btn--ghost btn--sm" href="catalog.html">К модели</a>
+                  <button class="btn btn--ghost btn--sm" type="button">Убрать</button>
+                </div>
+              </article>
+            </div>
+
+            <div class="panel" style="margin-top:24px">
+              <h2 class="panel__title">История просмотров</h2>
+              <div class="saved-list" style="margin-top:16px">
+                <div class="saved-item">
+                  <div class="saved-item__main">
+                    <p class="saved-item__title">Skoda Octavia</p>
+                    <p class="saved-item__meta">Открыта сегодня в 14:32</p>
+                  </div>
+                </div>
+                <div class="saved-item">
+                  <div class="saved-item__main">
+                    <p class="saved-item__title">Hyundai Solaris</p>
+                    <p class="saved-item__meta">Открыта сегодня в 14:28</p>
+                  </div>
+                </div>
+                <div class="saved-item">
+                  <div class="saved-item__main">
+                    <p class="saved-item__title">Lada Vesta Cross</p>
+                    <p class="saved-item__meta">Открыта вчера в 19:05</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="panel">
+            <h2 class="panel__title">Вход</h2>
+            <p class="panel__lead">Демонстрационная форма: проверяет поля и сохраняет имя в браузере, без сервера.</p>
+            <div class="panel__body">
+              <form action="account.html" method="post" class="saved-list">
+                <div class="field">
+                  <label class="field__label" for="login-email">E-mail</label>
+                  <input class="input" id="login-email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="login-password">Пароль</label>
+                  <input class="input" id="login-password" name="password" type="password" placeholder="Минимум 6 символов" autocomplete="current-password">
+                </div>
+                <button class="btn btn--primary btn--wide" type="submit">Войти</button>
+                <p class="form-note">Регистрация не нужна: избранное и заметки работают и без входа.</p>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="logo" href="index.html">
+            <img class="logo__icon" src="favicon.svg" alt="" width="34" height="34">
+            <span class="logo__name">Авто<span>Гид</span></span>
+          </a>
+          <p class="site-footer__text">Информационный сервис подбора автомобилей. Не продаём машины и не размещаем объявления — только характеристики, сравнения и расчёты.</p>
+        </div>
+        <div>
+          <p class="site-footer__title">Разделы</p>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="reviews.html">Обзоры</a></li>
+            <li><a href="compare.html">Сравнение</a></li>
+            <li><a href="calculator.html">Калькулятор</a></li>
+            <li><a href="quiz.html">Подбор авто</a></li>
+            <li><a href="account.html">Личный кабинет</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__title">Контакты</p>
+          <ul class="site-footer__list">
+            <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><a href="mailto:hello@autogid.example">hello@autogid.example</a></li>
+            <li>Москва, Пресненская наб., 12</li>
+            <li>Пн–Пт, 10:00–19:00</li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__title">Связаться</p>
+          <p class="site-footer__text">Вопрос по модели или ошибка в характеристиках — напишите редакции.</p>
+          <a class="btn btn--light btn--sm site-footer__cta" href="contacts.html">Написать редакции</a>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© 2026 АвтоГид. Все права защищены. Учебный проект.</p>
+        <p><a href="contacts.html#privacy">Политика конфиденциальности</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,9 +3,354 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Главная — Bootstrap Shop</title>
+  <meta name="description" content="АвтоГид — информационный сервис подбора автомобилей: каталог моделей, сравнение характеристик, калькулятор стоимости владения и обзоры.">
+  <title>АвтоГид — понятный гид по автомобилям</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>Bootstrap Shop</h1>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <img class="logo__icon" src="favicon.svg" alt="" width="34" height="34">
+        <span class="logo__name">Авто<span>Гид</span></span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link nav__link--active" href="index.html">Главная</a></li>
+          <li><a class="nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="nav__link" href="reviews.html">Обзоры</a></li>
+          <li><a class="nav__link" href="compare.html">Сравнение</a></li>
+          <li><a class="nav__link" href="calculator.html">Калькулятор</a></li>
+          <li><a class="nav__link" href="account.html">Кабинет</a></li>
+          <li><a class="nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__actions">
+        <button class="icon-btn" type="button" aria-label="Поиск по сайту">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm" href="quiz.html">Подобрать авто</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div>
+          <p class="hero__badge">12 моделей · 9 параметров сравнения · без рекламы продавцов</p>
+          <h1 class="hero__title">Понятный гид по автомобилям</h1>
+          <p class="hero__lead">Сравнивайте характеристики, считайте стоимость владения и выбирайте машину под свои задачи. Мы не продаём автомобили и не размещаем объявления.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="catalog.html">Смотреть каталог</a>
+            <a class="btn btn--light" href="#how">Как мы выбираем</a>
+          </div>
+        </div>
+        <aside class="hero__panel" aria-label="Коротко о сервисе">
+          <p class="hero__panel-title">АвтоГид в цифрах</p>
+          <div class="hero__metric">
+            <span class="hero__metric-label">Моделей в базе</span>
+            <span class="hero__metric-value">12</span>
+          </div>
+          <div class="hero__metric">
+            <span class="hero__metric-label">Характеристик в сравнении</span>
+            <span class="hero__metric-value">9</span>
+          </div>
+          <div class="hero__metric">
+            <span class="hero__metric-label">Обзоров и статей</span>
+            <span class="hero__metric-value">6</span>
+          </div>
+          <p class="hero__hint">Подбор занимает около двух минут: квиз, сравнение, калькулятор.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="stats">
+          <div class="stat">
+            <p class="stat__value">12</p>
+            <p class="stat__label">моделей от ВАЗ 2107 до Zeekr 9X</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">9</p>
+            <p class="stat__label">параметров в таблице сравнения</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value">6</p>
+            <p class="stat__label">обзоров с разбором слабых мест</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Подборки</p>
+            <h2 class="section__title">С чего начать выбор</h2>
+            <p class="section__lead">Готовые наборы моделей под типовые задачи — от первой машины до дальних поездок.</p>
+          </div>
+          <a class="section__link" href="catalog.html">Весь каталог →</a>
+        </div>
+        <div class="collections">
+          <article class="collection">
+            <p class="collection__tag">Для новичка</p>
+            <h3 class="collection__title">Первая машина: простая и надёжная</h3>
+            <p class="collection__meta">Solaris, Polo, Logan, ВАЗ 2107</p>
+          </article>
+          <article class="collection">
+            <p class="collection__tag">Город</p>
+            <h3 class="collection__title">Кроссоверы для города</h3>
+            <p class="collection__meta">Qashqai, Vesta Cross, Prado 100</p>
+          </article>
+          <article class="collection">
+            <p class="collection__tag">Трасса</p>
+            <h3 class="collection__title">Что взять для дальних поездок</h3>
+            <p class="collection__meta">Octavia, Prado 100, BMW 7</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Каталог</p>
+            <h2 class="section__title">Популярные модели</h2>
+            <p class="section__lead">Шесть машин, которые читатели открывают чаще всего.</p>
+          </div>
+          <a class="section__link" href="catalog.html">Все 12 моделей →</a>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card__media" style="--media-a:#1d2b4a;--media-b:#3f6699">
+              <span class="card__monogram">NQ</span>
+              <span class="badge badge--popular">Популярное у читателей</span>
+              <span class="card__year">2014–2021</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="catalog.html">Nissan Qashqai</a></h3>
+              <div class="card__meta">
+                <span class="chip">Кроссовер</span>
+                <span class="chip">Передний / полный</span>
+              </div>
+              <dl class="card__specs">
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">144 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">6,9 л</dd></div>
+              </dl>
+            </div>
+            <div class="card__actions">
+              <a class="btn btn--ghost btn--sm" href="catalog.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media" style="--media-a:#243447;--media-b:#4b6b8a">
+              <span class="card__monogram">VP</span>
+              <span class="badge badge--editor">Выбор редакции</span>
+              <span class="card__year">2010–2020</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="catalog.html">Volkswagen Polo</a></h3>
+              <div class="card__meta">
+                <span class="chip">Хэтчбек</span>
+                <span class="chip">Передний</span>
+              </div>
+              <dl class="card__specs">
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">110 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">5,7 л</dd></div>
+              </dl>
+            </div>
+            <div class="card__actions">
+              <a class="btn btn--ghost btn--sm" href="catalog.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media" style="--media-a:#2c3a2e;--media-b:#5d7f5a">
+              <span class="card__monogram">SO</span>
+              <span class="card__year">2013–2020</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="catalog.html">Skoda Octavia</a></h3>
+              <div class="card__meta">
+                <span class="chip">Лифтбек</span>
+                <span class="chip">Передний</span>
+              </div>
+              <dl class="card__specs">
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">150 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">5,9 л</dd></div>
+              </dl>
+            </div>
+            <div class="card__actions">
+              <a class="btn btn--ghost btn--sm" href="catalog.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media" style="--media-a:#3a2a1f;--media-b:#8a5a34">
+              <span class="card__monogram">HS</span>
+              <span class="card__year">2017–2022</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="catalog.html">Hyundai Solaris</a></h3>
+              <div class="card__meta">
+                <span class="chip">Седан</span>
+                <span class="chip">Передний</span>
+              </div>
+              <dl class="card__specs">
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">123 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">6,3 л</dd></div>
+              </dl>
+            </div>
+            <div class="card__actions">
+              <a class="btn btn--ghost btn--sm" href="catalog.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media" style="--media-a:#1a1a1a;--media-b:#4a4a4a">
+              <span class="card__monogram">MS</span>
+              <span class="card__year">2013–2020</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="catalog.html">Mercedes-Benz S-class</a></h3>
+              <div class="card__meta">
+                <span class="chip">Седан</span>
+                <span class="chip">Задний / полный</span>
+              </div>
+              <dl class="card__specs">
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">333 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">9,1 л</dd></div>
+              </dl>
+            </div>
+            <div class="card__actions">
+              <a class="btn btn--ghost btn--sm" href="catalog.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media" style="--media-a:#101a2e;--media-b:#2b4f8a">
+              <span class="card__monogram">Z9</span>
+              <span class="badge badge--new">Новинка</span>
+              <span class="card__year">2025 — н. в.</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="catalog.html">Zeekr 9X Hyper</a></h3>
+              <div class="card__meta">
+                <span class="chip">Гибридный SUV</span>
+                <span class="chip">Полный</span>
+              </div>
+              <dl class="card__specs">
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">1400 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">гибрид</dd></div>
+              </dl>
+            </div>
+            <div class="card__actions">
+              <a class="btn btn--ghost btn--sm" href="catalog.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Как работает АвтоГид</p>
+            <h2 class="section__title">Три шага до решения</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <p class="step__num">1</p>
+            <h3 class="step__title">Фильтр</h3>
+            <p class="step__text">Выбираете класс, кузов и привод. Каталог показывает только подходящие модели и подсказывает, сколько их нашлось.</p>
+          </article>
+          <article class="step">
+            <p class="step__num">2</p>
+            <h3 class="step__title">Сравнение</h3>
+            <p class="step__text">Ставите рядом до трёх машин. Характеристики идут строками, отличающиеся значения подсвечиваются.</p>
+          </article>
+          <article class="step">
+            <p class="step__num">3</p>
+            <h3 class="step__title">Расчёт</h3>
+            <p class="step__text">Калькулятор показывает примерные затраты на топливо, обслуживание и налог за год и за пять лет.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta__inner">
+        <div>
+          <h2 class="cta__title">Не знаете, с чего начать? Пройдите подбор за две минуты</h2>
+          <p class="cta__text">Пять вопросов о городе, стаже и бюджете — и мы покажем три модели, которые подходят под ваши задачи.</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="quiz.html">Пройти квиз</a>
+          <a class="btn btn--light" href="catalog.html">Открыть каталог</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="logo" href="index.html">
+            <img class="logo__icon" src="favicon.svg" alt="" width="34" height="34">
+            <span class="logo__name">Авто<span>Гид</span></span>
+          </a>
+          <p class="site-footer__text">Информационный сервис подбора автомобилей. Не продаём машины и не размещаем объявления — только характеристики, сравнения и расчёты.</p>
+        </div>
+        <div>
+          <p class="site-footer__title">Разделы</p>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="reviews.html">Обзоры</a></li>
+            <li><a href="compare.html">Сравнение</a></li>
+            <li><a href="calculator.html">Калькулятор</a></li>
+            <li><a href="quiz.html">Подбор авто</a></li>
+            <li><a href="account.html">Личный кабинет</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__title">Контакты</p>
+          <ul class="site-footer__list">
+            <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><a href="mailto:hello@autogid.example">hello@autogid.example</a></li>
+            <li>Москва, Пресненская наб., 12</li>
+            <li>Пн–Пт, 10:00–19:00</li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__title">Связаться</p>
+          <p class="site-footer__text">Вопрос по модели или ошибка в характеристиках — напишите редакции.</p>
+          <a class="btn btn--light btn--sm site-footer__cta" href="contacts.html">Написать редакции</a>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© 2026 АвтоГид. Все права защищены. Учебный проект.</p>
+        <p><a href="contacts.html#privacy">Политика конфиденциальности</a></p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
