@@ -53,6 +53,27 @@ const State = {
   }
 };
 
+const showToast = (text) => {
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.setAttribute('role', 'status');
+  toast.innerHTML = `
+    <span class="toast__icon" aria-hidden="true">!</span>
+    <span class="toast__text"></span>
+    <button class="toast__close" type="button" aria-label="Закрыть">×</button>`;
+  toast.querySelector('.toast__text').textContent = text;
+  document.body.appendChild(toast);
+
+  const hide = () => {
+    toast.classList.remove('is-visible');
+    window.setTimeout(() => toast.remove(), 250);
+  };
+
+  toast.querySelector('.toast__close').addEventListener('click', hide);
+  window.requestAnimationFrame(() => toast.classList.add('is-visible'));
+  window.setTimeout(hide, 4000);
+};
+
 const modelById = (id) => (typeof MODELS !== 'undefined' ? MODELS.find((item) => item.id === id) : null);
 
 const formatMoney = (value) => `${Math.round(value).toLocaleString('ru-RU').replace(/\u00A0/g, ' ')} ₽`;
@@ -148,7 +169,7 @@ const bindCards = () => {
       event.preventDefault();
       const result = toggleCompare(cmp.dataset.compare);
       if (result.limit) {
-        window.alert('В сравнении уже три модели. Уберите одну, чтобы добавить новую.');
+        showToast('В сравнении уже три модели. Уберите одну, чтобы добавить новую.');
       }
     }
   });
@@ -292,7 +313,7 @@ const bindComparePage = () => {
     }
   }
 
-  const selected = {};
+  const selected = readStore('autogid:compareEngines', {}) || {};
   const engineOf = (model) => model.engines[selected[model.id] || 0];
 
   const render = () => {
@@ -322,7 +343,10 @@ const bindComparePage = () => {
 
     const head = models.map((model) => {
       const options = model.engines.map((engine, index) => `<option value="${index}"${index === (selected[model.id] || 0) ? ' selected' : ''}>${engine.name}</option>`).join('');
-      return `<th scope="col">${model.name}${model.engines.length > 1 ? `<select class="select compare-engine" data-compare-engine="${model.id}" aria-label="Двигатель ${model.name}">${options}</select>` : ''}</th>`;
+      const engineSelect = model.engines.length > 1
+        ? `<select class="select compare-engine" data-compare-engine="${model.id}" aria-label="Двигатель ${model.name}">${options}</select>`
+        : '';
+      return `<th scope="col"><div class="compare-head"><span>${model.name}</span><button class="compare-remove" type="button" data-compare-remove="${model.id}" aria-label="Убрать ${model.name} из сравнения">×</button></div>${engineSelect}</th>`;
     }).join('');
     const body = rows.map((row) => {
       let bestIndex = -1;
@@ -353,12 +377,19 @@ const bindComparePage = () => {
     root.querySelectorAll('[data-compare-engine]').forEach((select) => {
       select.addEventListener('change', () => {
         selected[select.dataset.compareEngine] = Number(select.value);
+        writeStore('autogid:compareEngines', selected);
         render();
       });
     });
   };
 
   document.addEventListener('click', (event) => {
+    const remove = event.target.closest('[data-compare-remove]');
+    if (remove) {
+      State.compare = State.compare.filter((id) => id !== remove.dataset.compareRemove);
+      return;
+    }
+
     if (event.target.closest('[data-compare-clear]')) {
       State.compare = [];
       return;
