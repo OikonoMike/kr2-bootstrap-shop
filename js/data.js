@@ -95,7 +95,7 @@ const MODELS = [
     body: 'sedan',
     bodyName: 'Седан',
     drive: 'Задний / полный',
-    years: '2013 — н. в.',
+    years: '2013–2020',
     power: [249, 455],
     consumption: [6.9, 11.0],
     usage: ['highway'],

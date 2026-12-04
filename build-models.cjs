@@ -251,6 +251,9 @@ if (!fs.existsSync(pagesDir)) {
 
 for (const model of models) {
   const [min, max] = PRICES[model.id];
+  const brandName = model.name.split(' ')[0];
+  const modelName = model.name.split(' ').slice(1).join(' ') || '—';
+  const fuelList = [...new Set(model.engines.map((item) => item.fuel))].join(', ');
   const firstEngine = model.engines.reduce((min, item) => (item.power < min.power ? item : min), model.engines[0]);
   const lastEngine = model.engines.reduce((max, item) => (item.power > max.power ? item : max), model.engines[0]);
   const html = `<!DOCTYPE html>
@@ -310,7 +313,8 @@ for (const model of models) {
                 <p class="model-price__note">По данным auto.ru и Дрома, декабрь 2026. Цена зависит от года, пробега и состояния.</p>
               </div>
               <div class="filters__actions">
-                <a class="btn btn--primary" href="../compare.html">Сравнить</a>
+                <button class="btn btn--primary" type="button" data-compare="${model.id}">Сравнить</button>
+                <button class="btn btn--ghost" type="button" data-fav="${model.id}">В избранное</button>
                 <a class="btn btn--ghost" href="../quiz.html">Подобрать похожее</a>
               </div>
             </div>
@@ -323,10 +327,18 @@ for (const model of models) {
             <table class="compare-table">
               <caption class="visually-hidden">Характеристики ${model.name}</caption>
               <tbody>
+                <tr><th scope="row">Марка</th><td>${brandName}</td></tr>
+                <tr><th scope="row">Модель</th><td>${modelName}</td></tr>
+                <tr><th scope="row">Кузов</th><td>${model.bodyName}</td></tr>
+                <tr><th scope="row">Привод</th><td>${model.drive}</td></tr>
+                <tr><th scope="row">Годы выпуска</th><td>${model.years}</td></tr>
+                <tr><th scope="row">Моторов в базе</th><td>${model.engines.length}</td></tr>
+                <tr><th scope="row">Топливо</th><td>${fuelList}</td></tr>
                 <tr><th scope="row">Мощность</th><td>${model.power[0]}–${model.power[1]} л.с.</td></tr>
                 <tr><th scope="row">Расход</th><td>${model.consumption[0].toFixed(1)}–${model.consumption[1].toFixed(1)} л на 100 км</td></tr>
-                <tr><th scope="row">Первый мотор</th><td>${firstEngine.name}, ${firstEngine.power} л.с., ${firstEngine.fuel.toLowerCase()}</td></tr>
-                <tr><th scope="row">Топовый мотор</th><td>${lastEngine.name}, ${lastEngine.power} л.с., ${lastEngine.fuel.toLowerCase()}</td></tr>
+                <tr><th scope="row">Базовый мотор</th><td>${firstEngine.name}, ${firstEngine.power} л.с., ${firstEngine.fuel.toLowerCase()}</td></tr>
+                <tr><th scope="row">Самый мощный мотор</th><td>${lastEngine.name}, ${lastEngine.power} л.с., ${lastEngine.fuel.toLowerCase()}</td></tr>
+                <tr><th scope="row">Мест</th><td>${model.seats}</td></tr>
               </tbody>
             </table>
           </div>
