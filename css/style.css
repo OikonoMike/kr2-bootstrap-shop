@@ -26,6 +26,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -1352,6 +1356,35 @@ textarea.input {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 22px;
+}
+
+.quiz__result {
+  margin-top: 36px;
+}
+
+.quiz__verdict {
+  margin: 12px 0 24px;
+  color: var(--ink-soft);
+  font-size: 17px;
+  max-width: 760px;
+}
+
+.badge--rank {
+  background: #0e1526;
+  color: #fff;
+}
+
+.result-card__match {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #127a2a;
+}
+
+[data-quiz-error] {
+  color: #b42318;
+  font-weight: 600;
 }
 
 /* Reviews */
