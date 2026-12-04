@@ -15,7 +15,7 @@ if (quiz) {
   let step = 0;
   let finished = false;
 
-  const maxScore = 9;
+  const maxScore = 13;
 
   function showStep(index) {
     questions.forEach((question, i) => {
@@ -33,8 +33,18 @@ if (quiz) {
   }
 
   function collectAnswer(question) {
+    const boxes = [...question.querySelectorAll('input[type="checkbox"]:checked')];
+    if (boxes.length) {
+      return boxes.map((box) => box.value);
+    }
     const checked = question.querySelector('input[type="radio"]:checked');
     return checked ? checked.value : null;
+  }
+
+  function latestYear(model) {
+    if (model.years.includes('н. в.')) return 2026;
+    const years = model.years.match(/\d{4}/g);
+    return years ? Number(years[years.length - 1]) : 2026;
   }
 
   function scoreModel(model, user) {
@@ -68,6 +78,19 @@ if (quiz) {
       score += model.service === 'low' ? 2 : model.service === 'middle' ? 1 : 0;
     } else {
       score += model.service === 'high' ? 1 : 2;
+    }
+
+    if (Array.isArray(user.body) && user.body.includes(model.bodyName)) {
+      score += 2;
+    }
+
+    const age = 2026 - latestYear(model);
+    if (user.age === 'new') {
+      score += age <= 5 ? 2 : age <= 10 ? 1 : 0;
+    } else if (user.age === 'mid') {
+      score += age >= 5 && age <= 10 ? 2 : age <= 15 ? 1 : 0;
+    } else {
+      score += 2;
     }
 
     if (user.experience === 'junior') {
