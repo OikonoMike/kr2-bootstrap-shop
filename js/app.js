@@ -70,8 +70,9 @@ const showToast = (text) => {
   };
 
   toast.querySelector('.toast__close').addEventListener('click', hide);
-  window.requestAnimationFrame(() => toast.classList.add('is-visible'));
-  window.setTimeout(hide, 4000);
+  void toast.offsetHeight;
+  toast.classList.add('is-visible');
+  window.setTimeout(hide, 4500);
 };
 
 const modelById = (id) => (typeof MODELS !== 'undefined' ? MODELS.find((item) => item.id === id) : null);
@@ -592,7 +593,7 @@ const buildToTop = () => {
   button.type = 'button';
   button.className = 'to-top';
   button.setAttribute('aria-label', 'Наверх');
-  button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V6"/><path d="M6 12l6-6 6 6"/></svg>';
+  button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V6"/><path d="M6 12l6-6 6 6"/></svg><span>Наверх</span>';
   document.body.appendChild(button);
 
   const sync = () => {

@@ -2077,13 +2077,16 @@ body.is-locked {
   right: 24px;
   bottom: 24px;
   z-index: 90;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
+  gap: 8px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
+  border-radius: 999px;
   background: var(--dark);
   color: #fff;
   box-shadow: var(--shadow);
@@ -2104,8 +2107,8 @@ body.is-locked {
 }
 
 .to-top svg {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
 }
 
 /* Toast */
