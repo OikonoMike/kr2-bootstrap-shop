@@ -264,8 +264,14 @@ for (const model of models) {
   <meta name="description" content="${model.name}: характеристики, моторы, расход и ориентировочные цены на вторичном рынке.">
   <title>${model.name} — АвтоГид</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var savedTheme = JSON.parse(localStorage.getItem('autogid:theme'));
+      if (savedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (error) {}
+  </script>
   <link rel="stylesheet" href="../vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=8">
 </head>
 <body>
   ${sprite}

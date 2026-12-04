@@ -6,6 +6,12 @@
   <meta name="description" content="Zeekr 9X Hyper: характеристики, моторы, расход и ориентировочные цены на вторичном рынке.">
   <title>Zeekr 9X Hyper — АвтоГид</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var savedTheme = JSON.parse(localStorage.getItem('autogid:theme'));
+      if (savedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (error) {}
+  </script>
   <link rel="stylesheet" href="../vendor/bootstrap.min.css">
   <link rel="stylesheet" href="../css/style.css?v=8">
 </head>
@@ -315,8 +321,8 @@
     </div>
   </footer>
 
-  <script src="../js/data.js?v=8"></script>
-  <script src="../js/app.js?v=8"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
   <script src="../vendor/bootstrap.bundle.min.js"></script>
 </body>
 </html>
