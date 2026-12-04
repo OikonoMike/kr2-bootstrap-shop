@@ -56,6 +56,7 @@ const State = {
 const showToast = (text) => {
   const toast = document.createElement('div');
   toast.className = 'toast';
+  toast.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:400;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:14px 16px;border-radius:16px;background:#0e1526;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;transition:opacity .2s ease,transform .2s ease';
   toast.setAttribute('role', 'status');
   toast.innerHTML = `
     <span class="toast__icon" aria-hidden="true">!</span>
@@ -66,12 +67,15 @@ const showToast = (text) => {
 
   const hide = () => {
     toast.classList.remove('is-visible');
+    toast.style.opacity = '0';
     window.setTimeout(() => toast.remove(), 250);
   };
 
   toast.querySelector('.toast__close').addEventListener('click', hide);
   void toast.offsetHeight;
   toast.classList.add('is-visible');
+  toast.style.opacity = '1';
+  toast.style.transform = 'translate(-50%, 0)';
   window.setTimeout(hide, 4500);
 };
 

@@ -6,8 +6,14 @@
   <meta name="description" content="Калькулятор стоимости владения автомобилем: топливо, ТО и транспортный налог за год и за пять лет.">
   <title>Калькулятор стоимости владения — АвтоГид</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var savedTheme = JSON.parse(localStorage.getItem('autogid:theme'));
+      if (savedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (error) {}
+  </script>
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -183,7 +189,7 @@
     </div>
   </footer>
   <script src="vendor/bootstrap.bundle.min.js"></script>
-  <script src="js/data.js?v=7"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/data.js?v=8"></script>
+  <script src="js/app.js?v=8"></script>
 </body>
 </html>

@@ -6,8 +6,14 @@
   <meta name="description" content="Каталог АвтоГид: 12 моделей от ВАЗ 2107 до Zeekr 9X. Фильтры по классу, кузову и приводу, диапазоны мощности и расхода по всем моторам.">
   <title>Каталог моделей — АвтоГид</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var savedTheme = JSON.parse(localStorage.getItem('autogid:theme'));
+      if (savedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (error) {}
+  </script>
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -470,7 +476,7 @@
     </div>
   </footer>
   <script src="vendor/bootstrap.bundle.min.js"></script>
-  <script src="js/data.js?v=7"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/data.js?v=8"></script>
+  <script src="js/app.js?v=8"></script>
 </body>
 </html>

@@ -2327,3 +2327,26 @@ body {
 .chip {
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
+
+/* Dark theme fixes */
+
+.card__spec-value {
+  color: var(--ink);
+}
+
+[data-theme="dark"] .card__spec-value {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .card__spec-label {
+  color: #9fb0cf;
+}
+
+[data-theme="dark"] .site-footer {
+  border-top: 1px solid #1b2540;
+  background: #05080f;
+}
+
+[data-theme="dark"] .section--surface {
+  background: #111a2b;
+}
