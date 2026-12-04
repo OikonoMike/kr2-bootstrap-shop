@@ -2350,3 +2350,7 @@ body {
 [data-theme="dark"] .section--surface {
   background: #111a2b;
 }
+
+.site-header {
+  padding: 0;
+}
