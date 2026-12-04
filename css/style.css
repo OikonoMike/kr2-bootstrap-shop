@@ -197,6 +197,10 @@ button {
   min-height: 72px;
 }
 
+.site-header .container {
+  max-width: 1600px;
+}
+
 .logo {
   display: inline-flex;
   align-items: center;
@@ -264,6 +268,7 @@ button {
   align-items: center;
   gap: 10px;
   flex: 0 0 auto;
+  margin-left: auto;
 }
 
 .icon-btn {
