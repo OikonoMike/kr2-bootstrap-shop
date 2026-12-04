@@ -524,6 +524,43 @@ button {
   font-size: 15px;
 }
 
+/* Quiz teaser */
+
+.quiz-teaser {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 32px;
+  border: 1px solid #cfdcff;
+  border-radius: var(--radius);
+  background: linear-gradient(120deg, #f2f6ff 0%, #e9f0ff 100%);
+}
+
+.quiz-teaser__content {
+  max-width: 640px;
+}
+
+.quiz-teaser__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.quiz-teaser__chips .chip {
+  background: #ffffff;
+  border: 1px solid #d7e1f7;
+  color: var(--accent-dark);
+}
+
+.quiz-teaser__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* Fuel prices */
 .fuel-grid {
   display: grid;
@@ -659,11 +696,7 @@ button {
 .body-type__icon {
   width: 100%;
   height: 42px;
-  fill: none;
-  stroke: var(--ink-soft);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  color: var(--ink-soft);
 }
 
 .body-type__name {
@@ -677,13 +710,9 @@ button {
 }
 
 .card__silhouette {
-  width: 72%;
+  width: 78%;
   height: auto;
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.85);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  color: rgba(255, 255, 255, 0.95);
 }
 
 /* Cards */
@@ -1713,6 +1742,25 @@ textarea.input {
 
 .model-block {
   margin-top: 44px;
+}
+
+.model-block .row {
+  margin-top: 20px;
+}
+
+/* Card link overlay */
+
+.card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.card__actions,
+.card__media .badge {
+  position: relative;
+  z-index: 2;
 }
 
 /* Footer */
