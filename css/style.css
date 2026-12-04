@@ -653,60 +653,13 @@ button {
   color: #c3cee4;
 }
 
-/* Body types */
+/* Body type sprite */
 
 .svg-sprite {
   position: absolute;
   width: 0;
   height: 0;
   overflow: hidden;
-}
-
-.body-types {
-  margin-top: 22px;
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.body-types__title {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.body-types__list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 14px;
-  margin-top: 14px;
-}
-
-.body-type {
-  display: grid;
-  gap: 4px;
-  padding: 14px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-}
-
-.body-type__icon {
-  width: 100%;
-  height: 42px;
-  color: var(--ink-soft);
-}
-
-.body-type__name {
-  font-weight: 650;
-}
-
-.body-type__desc {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.35;
 }
 
 .card__silhouette {
