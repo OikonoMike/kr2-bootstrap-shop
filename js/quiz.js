@@ -134,7 +134,7 @@ if (quiz) {
           </dl>
         </div>
         <div class="card__actions">
-          <a class="btn btn--ghost btn--sm" href="catalog.html">В каталог</a>
+          <button class="btn btn--ghost btn--sm" type="button" data-compare="${model.id}">Сравнить</button>
           <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
         </div>
       </article>`;
