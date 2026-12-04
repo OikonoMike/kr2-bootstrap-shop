@@ -619,3 +619,42 @@ document.addEventListener('DOMContentLoaded', () => {
   trackModelPage();
   buildToTop();
 });
+
+/* Тема */
+
+const THEME_KEY = 'autogid:theme';
+const currentTheme = () => readStore(THEME_KEY, 'light');
+
+document.documentElement.dataset.theme = currentTheme();
+
+const flashTheme = () => {
+  const flash = document.createElement('div');
+  flash.className = 'theme-flash';
+  document.body.appendChild(flash);
+  window.setTimeout(() => flash.remove(), 900);
+};
+
+const buildThemeToggle = () => {
+  const actions = document.querySelector('.site-header__actions');
+  if (!actions || actions.querySelector('.theme-toggle')) return;
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'icon-btn theme-toggle';
+  button.setAttribute('aria-label', 'Переключить тему');
+  button.innerHTML = `
+    <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+    <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>`;
+
+  button.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    writeStore(THEME_KEY, next);
+    flashTheme();
+  });
+
+  const search = actions.querySelector('[data-search-open]');
+  actions.insertBefore(button, search || actions.firstChild);
+};
+
+buildThemeToggle();
