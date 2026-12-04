@@ -271,7 +271,7 @@ for (const model of models) {
 
   ${header}
 
-  <main id="main">
+  <main id="main" data-model-page="${model.id}">
     <section class="page-head">
       <div class="container">
         <ul class="breadcrumbs">
@@ -394,6 +394,8 @@ ${relatedCards(model)}
 
   ${footer}
 
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
   <script src="../vendor/bootstrap.bundle.min.js"></script>
 </body>
 </html>
