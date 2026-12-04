@@ -292,6 +292,9 @@ const bindComparePage = () => {
     }
   }
 
+  const selected = {};
+  const engineOf = (model) => model.engines[selected[model.id] || 0];
+
   const render = () => {
     const ids = State.compare;
     const models = ids.map(modelById).filter(Boolean);
@@ -311,14 +314,16 @@ const bindComparePage = () => {
     const rows = [
       { label: 'Кузов', value: (model) => model.bodyName, better: null },
       { label: 'Привод', value: (model) => model.drive, better: null },
-      { label: 'Двигатель', value: (model) => model.engines[0].name, better: null },
-      { label: 'Мощность', value: (model) => `${model.engines[0].power} л.с.`, better: 'max', pick: (model) => model.engines[0].power },
-      { label: 'Расход', value: (model) => `${model.engines[0].consumption.toFixed(1)} л`, better: 'min', pick: (model) => model.engines[0].consumption },
-      { label: 'Налог в год', value: (model) => formatMoney(taxFor(model.engines[0].power)), better: null },
+      { label: 'Мощность', value: (model) => `${engineOf(model).power} л.с.`, better: 'max', pick: (model) => engineOf(model).power },
+      { label: 'Расход', value: (model) => `${engineOf(model).consumption.toFixed(1)} л`, better: 'min', pick: (model) => engineOf(model).consumption },
+      { label: 'Налог в год', value: (model) => formatMoney(taxFor(engineOf(model).power)), better: null },
       { label: 'Годы выпуска', value: (model) => model.years, better: null }
     ];
 
-    const head = models.map((model) => `<th scope="col">${model.name}</th>`).join('');
+    const head = models.map((model) => {
+      const options = model.engines.map((engine, index) => `<option value="${index}"${index === (selected[model.id] || 0) ? ' selected' : ''}>${engine.name}</option>`).join('');
+      return `<th scope="col">${model.name}${model.engines.length > 1 ? `<select class="select compare-engine" data-compare-engine="${model.id}" aria-label="Двигатель ${model.name}">${options}</select>` : ''}</th>`;
+    }).join('');
     const body = rows.map((row) => {
       let bestIndex = -1;
       if (row.better) {
@@ -344,6 +349,13 @@ const bindComparePage = () => {
         <button class="btn btn--ghost btn--sm" type="button" data-compare-export>Скачать таблицу</button>
         <button class="btn btn--ghost btn--sm" type="button" data-compare-copy>Скопировать ссылку</button>
       </div>`;
+
+    root.querySelectorAll('[data-compare-engine]').forEach((select) => {
+      select.addEventListener('change', () => {
+        selected[select.dataset.compareEngine] = Number(select.value);
+        render();
+      });
+    });
   };
 
   document.addEventListener('click', (event) => {
@@ -359,10 +371,10 @@ const bindComparePage = () => {
         header,
         ['Кузов', ...models.map((model) => model.bodyName)].join(';'),
         ['Привод', ...models.map((model) => model.drive)].join(';'),
-        ['Двигатель', ...models.map((model) => model.engines[0].name)].join(';'),
-        ['Мощность, л.с.', ...models.map((model) => model.engines[0].power)].join(';'),
-        ['Расход, л', ...models.map((model) => model.engines[0].consumption.toFixed(1))].join(';'),
-        ['Налог в год, ₽', ...models.map((model) => taxFor(model.engines[0].power))].join(';'),
+        ['Двигатель', ...models.map((model) => engineOf(model).name)].join(';'),
+        ['Мощность, л.с.', ...models.map((model) => engineOf(model).power)].join(';'),
+        ['Расход, л', ...models.map((model) => engineOf(model).consumption.toFixed(1))].join(';'),
+        ['Налог в год, ₽', ...models.map((model) => taxFor(engineOf(model).power))].join(';'),
         ['Годы выпуска', ...models.map((model) => model.years)].join(';')
       ];
       const blob = new Blob([`\uFEFF${lines.join('\r\n')}`], { type: 'text/csv;charset=utf-8' });
@@ -496,6 +508,20 @@ const bindCalculator = () => {
   };
 
   const field = (name) => Number(form.querySelector(`[name="${name}"]`).value) || 0;
+  const inputs = [...form.querySelectorAll('[name]')];
+
+  const saved = readStore('autogid:calculator', null);
+  if (saved) {
+    inputs.forEach((input) => {
+      if (saved[input.name] !== undefined) input.value = saved[input.name];
+    });
+  }
+
+  const persist = () => {
+    const data = {};
+    inputs.forEach((input) => { data[input.name] = input.value; });
+    writeStore('autogid:calculator', data);
+  };
 
   const recalc = () => {
     const fuel = (field('consumption') * field('mileage') / 100) * field('fuelPrice');
@@ -510,7 +536,7 @@ const bindCalculator = () => {
     output.five.textContent = `За пять лет — около ${formatMoney(total * 5)}`;
   };
 
-  form.addEventListener('input', recalc);
+  form.addEventListener('input', () => { persist(); recalc(); });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     recalc();
@@ -528,6 +554,28 @@ const trackModelPage = () => {
 
 /* Инициализация */
 
+/* Кнопка «Наверх» */
+
+const buildToTop = () => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'to-top';
+  button.setAttribute('aria-label', 'Наверх');
+  button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V6"/><path d="M6 12l6-6 6 6"/></svg>';
+  document.body.appendChild(button);
+
+  const sync = () => {
+    button.classList.toggle('is-visible', window.scrollY > 420);
+  };
+
+  button.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  window.addEventListener('scroll', sync, { passive: true });
+  sync();
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   buildSearch();
   bindCards();
@@ -537,4 +585,5 @@ document.addEventListener('DOMContentLoaded', () => {
   bindAccount();
   bindCalculator();
   trackModelPage();
+  buildToTop();
 });
