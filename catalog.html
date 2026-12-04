@@ -3,12 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Каталог АвтоГид: 12 моделей от ВАЗ 2107 до Zeekr 9X. Фильтры по классу, кузову и приводу, сортировка по расходу и году выпуска.">
+  <meta name="description" content="Каталог АвтоГид: 12 моделей от ВАЗ 2107 до Zeekr 9X. Фильтры по классу, кузову и приводу, диапазоны мощности и расхода по всем моторам.">
   <title>Каталог моделей — АвтоГид</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="body-sedan" viewBox="0 0 160 64">
+      <path d="M14 44 L18 33 Q22 27 34 27 H72 L88 18 H110 Q122 18 128 27 L146 33 L146 44"/>
+      <circle cx="42" cy="46" r="7"/>
+      <circle cx="122" cy="46" r="7"/>
+    </symbol>
+    <symbol id="body-hatch" viewBox="0 0 160 64">
+      <path d="M14 44 L18 33 Q22 27 34 27 H70 L86 18 H116 Q126 18 130 26 L136 36 L136 44"/>
+      <circle cx="42" cy="46" r="7"/>
+      <circle cx="120" cy="46" r="7"/>
+    </symbol>
+    <symbol id="body-liftback" viewBox="0 0 160 64">
+      <path d="M14 44 L18 33 Q22 27 34 27 H70 L86 18 H112 Q126 18 134 29 L146 40 L146 44"/>
+      <circle cx="42" cy="46" r="7"/>
+      <circle cx="124" cy="46" r="7"/>
+    </symbol>
+    <symbol id="body-wagon" viewBox="0 0 160 64">
+      <path d="M14 44 L18 33 Q22 27 34 27 H70 L86 18 H128 Q136 18 138 27 L140 44"/>
+      <circle cx="42" cy="46" r="7"/>
+      <circle cx="122" cy="46" r="7"/>
+    </symbol>
+    <symbol id="body-suv" viewBox="0 0 160 64">
+      <path d="M14 42 L18 28 Q22 23 34 23 H70 L86 13 H122 Q132 13 136 23 L148 29 L148 42"/>
+      <circle cx="44" cy="45" r="8"/>
+      <circle cx="124" cy="45" r="8"/>
+    </symbol>
+    <symbol id="body-coupe" viewBox="0 0 160 64">
+      <path d="M12 46 L18 36 Q24 29 36 29 H62 L82 17 H104 Q118 17 126 29 L148 39 L148 46"/>
+      <circle cx="42" cy="47" r="7"/>
+      <circle cx="122" cy="47" r="7"/>
+    </symbol>
+  </svg>
+
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
   <header class="site-header">
@@ -52,7 +85,7 @@
           <li>Каталог</li>
         </ul>
         <h1 class="page-head__title">Каталог моделей</h1>
-        <p class="page-head__lead">Двенадцать машин разного класса — от бюджетных седанов до гибридного Zeekr. Отфильтруйте по классу, кузову и приводу, чтобы сузить выбор.</p>
+        <p class="page-head__lead">Двенадцать машин разного класса — от бюджетных седанов до гибридного Zeekr. Мощность и расход указаны диапазоном по всем моторам, которые ставились на модель.</p>
         <div class="alert">
           <svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
           <p>АвтоГид — информационный сервис: автомобили не продаются, объявлений и продавцов на сайте нет.</p>
@@ -115,16 +148,52 @@
           </div>
         </form>
 
+        <div class="body-types">
+          <p class="body-types__title">Типы кузова — коротко</p>
+          <ul class="body-types__list">
+            <li class="body-type">
+              <svg class="body-type__icon" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-sedan"></use></svg>
+              <span class="body-type__name">Седан</span>
+              <span class="body-type__desc">Багажник отделён от салона</span>
+            </li>
+            <li class="body-type">
+              <svg class="body-type__icon" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-hatch"></use></svg>
+              <span class="body-type__name">Хэтчбек</span>
+              <span class="body-type__desc">Короткий зад, дверь с крышей</span>
+            </li>
+            <li class="body-type">
+              <svg class="body-type__icon" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-liftback"></use></svg>
+              <span class="body-type__name">Лифтбек</span>
+              <span class="body-type__desc">Силуэт седана, дверь с крышей</span>
+            </li>
+            <li class="body-type">
+              <svg class="body-type__icon" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-wagon"></use></svg>
+              <span class="body-type__name">Универсал</span>
+              <span class="body-type__desc">Крыша до кормы, большой багажник</span>
+            </li>
+            <li class="body-type">
+              <svg class="body-type__icon" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-suv"></use></svg>
+              <span class="body-type__name">SUV</span>
+              <span class="body-type__desc">Высокий кузов, посадка выше</span>
+            </li>
+            <li class="body-type">
+              <svg class="body-type__icon" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-coupe"></use></svg>
+              <span class="body-type__name">Купе</span>
+              <span class="body-type__desc">Две двери, низкая покатая крыша</span>
+            </li>
+          </ul>
+        </div>
+
         <div class="toolbar">
           <p class="toolbar__count">Показано <strong>12</strong> из 12 моделей</p>
         </div>
 
         <div class="cards">
-          <article class="card" data-class="Кроссовер" data-body="SUV" data-drive="Передний / полный" data-year="2014" data-consumption="6.9">
+          <article class="card" data-class="Кроссовер" data-body="SUV" data-drive="Передний / полный" data-year="2013" data-consumption="5.6">
             <div class="card__media" style="--media-a:#1d2b4a;--media-b:#3f6699">
-              <span class="card__monogram">NQ</span>
+              <svg class="card__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-suv"></use></svg>
               <span class="badge badge--popular">Популярное у читателей</span>
-              <span class="card__year">2014–2021</span>
+              <span class="card__year">2013–2021</span>
             </div>
             <div class="card__body">
               <h2 class="card__title">Nissan Qashqai</h2>
@@ -133,8 +202,8 @@
                 <span class="chip">Передний / полный</span>
               </div>
               <dl class="card__specs">
-                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">144 л.с.</dd></div>
-                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">6,9 л</dd></div>
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">110–144 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">5,6–7,8 л</dd></div>
               </dl>
             </div>
             <div class="card__actions">
@@ -143,21 +212,21 @@
             </div>
           </article>
 
-          <article class="card" data-class="Хэтчбек" data-body="Хэтчбек" data-drive="Передний" data-year="2010" data-consumption="5.7">
+          <article class="card" data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2010" data-consumption="5.5">
             <div class="card__media" style="--media-a:#243447;--media-b:#4b6b8a">
-              <span class="card__monogram">VP</span>
+              <svg class="card__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-sedan"></use></svg>
               <span class="badge badge--editor">Выбор редакции</span>
               <span class="card__year">2010–2020</span>
             </div>
             <div class="card__body">
               <h2 class="card__title">Volkswagen Polo</h2>
               <div class="card__meta">
-                <span class="chip">Хэтчбек</span>
+                <span class="chip">Седан</span>
                 <span class="chip">Передний</span>
               </div>
               <dl class="card__specs">
-                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">110 л.с.</dd></div>
-                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">5,7 л</dd></div>
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">90–110 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">5,5–6,5 л</dd></div>
               </dl>
             </div>
             <div class="card__actions">
@@ -166,9 +235,9 @@
             </div>
           </article>
 
-          <article class="card" data-class="Лифтбек" data-body="Лифтбек" data-drive="Передний" data-year="2013" data-consumption="5.9">
+          <article class="card" data-class="Лифтбек" data-body="Лифтбек" data-drive="Передний" data-year="2013" data-consumption="4.4">
             <div class="card__media" style="--media-a:#2c3a2e;--media-b:#5d7f5a">
-              <span class="card__monogram">SO</span>
+              <svg class="card__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-liftback"></use></svg>
               <span class="card__year">2013–2020</span>
             </div>
             <div class="card__body">
@@ -178,8 +247,8 @@
                 <span class="chip">Передний</span>
               </div>
               <dl class="card__specs">
-                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">150 л.с.</dd></div>
-                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">5,9 л</dd></div>
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">110–220 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">4,4–7,3 л</dd></div>
               </dl>
             </div>
             <div class="card__actions">
@@ -188,9 +257,9 @@
             </div>
           </article>
 
-          <article class="card" data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2017" data-consumption="6.3">
+          <article class="card" data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2017" data-consumption="5.7">
             <div class="card__media" style="--media-a:#3a2a1f;--media-b:#8a5a34">
-              <span class="card__monogram">HS</span>
+              <svg class="card__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-sedan"></use></svg>
               <span class="card__year">2017–2022</span>
             </div>
             <div class="card__body">
@@ -200,8 +269,8 @@
                 <span class="chip">Передний</span>
               </div>
               <dl class="card__specs">
-                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">123 л.с.</dd></div>
-                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">6,3 л</dd></div>
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">100–123 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">5,7–7,2 л</dd></div>
               </dl>
             </div>
             <div class="card__actions">
@@ -210,9 +279,9 @@
             </div>
           </article>
 
-          <article class="card" data-class="Седан" data-body="Седан" data-drive="Задний / полный" data-year="2013" data-consumption="9.1">
+          <article class="card" data-class="Седан" data-body="Седан" data-drive="Задний / полный" data-year="2013" data-consumption="6.9">
             <div class="card__media" style="--media-a:#1a1a1a;--media-b:#4a4a4a">
-              <span class="card__monogram">MS</span>
+              <svg class="card__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-sedan"></use></svg>
               <span class="card__year">2013–2020</span>
             </div>
             <div class="card__body">
@@ -222,8 +291,8 @@
                 <span class="chip">Задний / полный</span>
               </div>
               <dl class="card__specs">
-                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">333 л.с.</dd></div>
-                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">9,1 л</dd></div>
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">249–455 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">6,9–11,0 л</dd></div>
               </dl>
             </div>
             <div class="card__actions">
@@ -232,9 +301,9 @@
             </div>
           </article>
 
-          <article class="card" data-class="Седан" data-body="Седан" data-drive="Задний / полный" data-year="2015" data-consumption="8.4">
+          <article class="card" data-class="Седан" data-body="Седан" data-drive="Задний / полный" data-year="2015" data-consumption="5.9">
             <div class="card__media" style="--media-a:#1c2536;--media-b:#3c5a8a">
-              <span class="card__monogram">B7</span>
+              <svg class="card__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-sedan"></use></svg>
               <span class="card__year">2015–2022</span>
             </div>
             <div class="card__body">
@@ -244,8 +313,8 @@
                 <span class="chip">Задний / полный</span>
               </div>
               <dl class="card__specs">
-                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">326 л.с.</dd></div>
-                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">8,4 л</dd></div>
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">249–450 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">5,9–11,5 л</dd></div>
               </dl>
             </div>
             <div class="card__actions">
@@ -254,9 +323,9 @@
             </div>
           </article>
 
-          <article class="card" data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2014" data-consumption="6.2">
+          <article class="card" data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2014" data-consumption="5.8">
             <div class="card__media" style="--media-a:#2b2f3a;--media-b:#6b7280">
-              <span class="card__monogram">RL</span>
+              <svg class="card__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-sedan"></use></svg>
               <span class="card__year">2014–2022</span>
             </div>
             <div class="card__body">
@@ -266,8 +335,8 @@
                 <span class="chip">Передний</span>
               </div>
               <dl class="card__specs">
-                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">113 л.с.</dd></div>
-                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">6,2 л</dd></div>
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">82–113 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">5,8–7,0 л</dd></div>
               </dl>
             </div>
             <div class="card__actions">
@@ -276,9 +345,9 @@
             </div>
           </article>
 
-          <article class="card" data-class="Универсал" data-body="Универсал" data-drive="Передний" data-year="2018" data-consumption="7.1">
+          <article class="card" data-class="Универсал" data-body="Универсал" data-drive="Передний" data-year="2018" data-consumption="6.5">
             <div class="card__media" style="--media-a:#3a1f24;--media-b:#8f4b4b">
-              <span class="card__monogram">LV</span>
+              <svg class="card__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-wagon"></use></svg>
               <span class="badge badge--popular">Популярное у читателей</span>
               <span class="card__year">2018–2022</span>
             </div>
@@ -289,8 +358,8 @@
                 <span class="chip">Передний</span>
               </div>
               <dl class="card__specs">
-                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">122 л.с.</dd></div>
-                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">7,1 л</dd></div>
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">106–122 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">6,5–7,5 л</dd></div>
               </dl>
             </div>
             <div class="card__actions">
@@ -299,9 +368,9 @@
             </div>
           </article>
 
-          <article class="card" data-class="Купе" data-body="Купе" data-drive="Полный" data-year="1999" data-consumption="12.4">
+          <article class="card" data-class="Купе" data-body="Купе" data-drive="Полный" data-year="1999" data-consumption="11.8">
             <div class="card__media" style="--media-a:#1b2b3a;--media-b:#2f6f9e">
-              <span class="card__monogram">R34</span>
+              <svg class="card__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-coupe"></use></svg>
               <span class="card__year">1999–2002</span>
             </div>
             <div class="card__body">
@@ -311,8 +380,8 @@
                 <span class="chip">Полный</span>
               </div>
               <dl class="card__specs">
-                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">280 л.с.</dd></div>
-                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">12,4 л</dd></div>
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">276–280 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">11,8–13,0 л</dd></div>
               </dl>
             </div>
             <div class="card__actions">
@@ -321,9 +390,9 @@
             </div>
           </article>
 
-          <article class="card" data-class="Внедорожник" data-body="Внедорожник" data-drive="Полный" data-year="1998" data-consumption="14.5">
+          <article class="card" data-class="Внедорожник" data-body="Внедорожник" data-drive="Полный" data-year="1998" data-consumption="11.0">
             <div class="card__media" style="--media-a:#2a2a1f;--media-b:#6b6b3a">
-              <span class="card__monogram">LC</span>
+              <svg class="card__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-suv"></use></svg>
               <span class="card__year">1998–2009</span>
             </div>
             <div class="card__body">
@@ -333,8 +402,8 @@
                 <span class="chip">Полный</span>
               </div>
               <dl class="card__specs">
-                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">249 л.с.</dd></div>
-                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">14,5 л</dd></div>
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">163–249 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">11,0–16,0 л</dd></div>
               </dl>
             </div>
             <div class="card__actions">
@@ -343,9 +412,9 @@
             </div>
           </article>
 
-          <article class="card" data-class="Седан" data-body="Седан" data-drive="Задний" data-year="1982" data-consumption="9.1">
+          <article class="card" data-class="Седан" data-body="Седан" data-drive="Задний" data-year="1982" data-consumption="7.8">
             <div class="card__media" style="--media-a:#33261c;--media-b:#8a6a4a">
-              <span class="card__monogram">07</span>
+              <svg class="card__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-sedan"></use></svg>
               <span class="card__year">1982–2012</span>
             </div>
             <div class="card__body">
@@ -355,8 +424,8 @@
                 <span class="chip">Задний</span>
               </div>
               <dl class="card__specs">
-                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">75 л.с.</dd></div>
-                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">9,1 л</dd></div>
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">64–75 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">7,8–10,5 л</dd></div>
               </dl>
             </div>
             <div class="card__actions">
@@ -365,9 +434,9 @@
             </div>
           </article>
 
-          <article class="card" data-class="Гибридный SUV" data-body="SUV" data-drive="Полный" data-year="2025" data-consumption="2.5">
+          <article class="card" data-class="Гибридный SUV" data-body="SUV" data-drive="Полный" data-year="2025" data-consumption="2.0">
             <div class="card__media" style="--media-a:#101a2e;--media-b:#2b4f8a">
-              <span class="card__monogram">Z9</span>
+              <svg class="card__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-suv"></use></svg>
               <span class="badge badge--new">Новинка</span>
               <span class="card__year">2025 — н. в.</span>
             </div>
@@ -378,8 +447,8 @@
                 <span class="chip">Полный</span>
               </div>
               <dl class="card__specs">
-                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">1400 л.с.</dd></div>
-                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">2,5 л + электро</dd></div>
+                <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">898–1400 л.с.</dd></div>
+                <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">2,0–2,5 л + электро</dd></div>
               </dl>
             </div>
             <div class="card__actions">
