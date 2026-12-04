@@ -680,7 +680,7 @@ button {
 
 .body-types__list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 14px;
   margin-top: 14px;
 }
@@ -688,7 +688,7 @@ button {
 .body-type {
   display: grid;
   gap: 4px;
-  padding: 12px 10px;
+  padding: 14px 16px;
   border-radius: var(--radius-sm);
   background: var(--bg);
 }
@@ -758,6 +758,7 @@ button {
   position: absolute;
   left: 14px;
   top: 14px;
+  z-index: 2;
 }
 
 .card__year {
@@ -1007,7 +1008,7 @@ button {
 
 .filters__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 16px;
 }
 
@@ -1674,14 +1675,11 @@ textarea.input {
   overflow: hidden;
 }
 
-.model-cover__silhouette {
-  width: 82%;
-  height: auto;
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.92);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.model-cover__monogram {
+  font-size: clamp(64px, 12vw, 120px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.22);
 }
 
 .model-cover .badge {
@@ -1744,6 +1742,10 @@ textarea.input {
   margin-top: 44px;
 }
 
+.model-block > .section__title {
+  margin-bottom: 16px;
+}
+
 .model-block .row {
   margin-top: 20px;
 }
@@ -1757,8 +1759,7 @@ textarea.input {
   z-index: 1;
 }
 
-.card__actions,
-.card__media .badge {
+.card__actions {
   position: relative;
   z-index: 2;
 }

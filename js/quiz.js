@@ -123,7 +123,7 @@ if (quiz) {
           <p class="result-card__match">Совпадение ${percent}%</p>
           <h3 class="card__title">${model.name}</h3>
           <div class="card__meta">
-            <span class="chip">${model.klass}</span>
+            <span class="chip">${model.bodyName}</span>
             <span class="chip">${model.drive}</span>
           </div>
           <dl class="card__specs">

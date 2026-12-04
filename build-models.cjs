@@ -167,7 +167,7 @@ const relatedCards = (model) => {
                 <div class="card__body">
                   <h3 class="card__title"><a href="${item.id}.html">${item.name}</a></h3>
                   <div class="card__meta">
-                    <span class="chip">${item.klass}</span>
+                    <span class="chip">${item.bodyName}</span>
                     <span class="chip">${item.drive}</span>
                   </div>
                 </div>
@@ -211,7 +211,7 @@ for (const model of models) {
           <li>${model.name}</li>
         </ul>
         <h1 class="page-head__title">${model.name}</h1>
-        <p class="page-head__lead">${model.klass}, ${model.bodyName.toLowerCase()}, ${model.drive.toLowerCase()} привод. Годы выпуска: ${model.years} Ниже — все моторы и ориентировочные цены.</p>
+        <p class="page-head__lead">${model.bodyName.toLowerCase()}, ${model.drive.toLowerCase()} привод. Годы выпуска: ${model.years} Ниже — все моторы и ориентировочные цены.</p>
       </div>
     </section>
 
@@ -220,15 +220,14 @@ for (const model of models) {
         <div class="row g-4 align-items-stretch">
           <div class="col-12 col-lg-7">
             <div class="model-cover">
-              <svg class="model-cover__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-${model.body}"></use></svg>
-              <span class="badge">${model.klass}</span>
+              <span class="model-cover__monogram">${model.monogram}</span>
+              <span class="badge">${model.bodyName}</span>
             </div>
           </div>
           <div class="col-12 col-lg-5">
             <div class="panel h-100">
               <h2 class="panel__title">Коротко о модели</h2>
               <dl class="model-facts">
-                <div><dt>Класс</dt><dd>${model.klass}</dd></div>
                 <div><dt>Кузов</dt><dd>${model.bodyName}</dd></div>
                 <div><dt>Привод</dt><dd>${model.drive}</dd></div>
                 <div><dt>Годы выпуска</dt><dd>${model.years}</dd></div>
