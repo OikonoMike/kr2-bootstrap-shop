@@ -285,6 +285,40 @@ button {
   height: 19px;
 }
 
+.icon-btn--badge {
+  position: relative;
+}
+
+.icon-btn__badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 2px solid var(--dark);
+  border-radius: 999px;
+  background: #e11d48;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.icon-btn--avatar {
+  border-color: transparent;
+  background: #dbe4f6;
+  color: var(--dark);
+}
+
+.icon-btn--avatar:hover {
+  background: #fff;
+  border-color: transparent;
+}
+
 /* Buttons */
 
 .btn {
