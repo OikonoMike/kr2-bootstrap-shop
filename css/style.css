@@ -515,8 +515,41 @@ button {
   font-size: 15px;
 }
 
-/* Collections */
+/* Fuel prices */
+.fuel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+}
 
+.fuel-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.fuel-card__name {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fuel-card__value {
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.fuel-card__value span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Collections */
 .collections {
   display: flex;
   gap: 16px;
