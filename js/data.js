@@ -12,7 +12,14 @@ const MODELS = [
     usage: ['city', 'mixed'],
     seats: 5,
     reliability: 3,
-    service: 'middle'
+    service: 'middle',
+    engines: [
+      { name: '1.2 DIG-T', power: 115, fuel: 'Бензин', consumption: 5.6 },
+      { name: '1.6 MPI', power: 117, fuel: 'Бензин', consumption: 6.4 },
+      { name: '2.0 MPI', power: 144, fuel: 'Бензин', consumption: 7.0 },
+      { name: '2.0 4WD', power: 144, fuel: 'Бензин', consumption: 7.8 },
+      { name: '1.5 dCi', power: 110, fuel: 'Дизель', consumption: 5.6 }
+    ]
   },
   {
     id: 'polo',
@@ -27,7 +34,12 @@ const MODELS = [
     usage: ['city', 'mixed'],
     seats: 5,
     reliability: 4,
-    service: 'low'
+    service: 'low',
+    engines: [
+      { name: '1.6 MPI 90', power: 90, fuel: 'Бензин', consumption: 5.5 },
+      { name: '1.6 MPI 105', power: 105, fuel: 'Бензин', consumption: 5.9 },
+      { name: '1.6 MPI 110', power: 110, fuel: 'Бензин', consumption: 6.5 }
+    ]
   },
   {
     id: 'octavia',
@@ -42,7 +54,14 @@ const MODELS = [
     usage: ['city', 'highway', 'mixed'],
     seats: 5,
     reliability: 4,
-    service: 'middle'
+    service: 'middle',
+    engines: [
+      { name: '1.6 MPI', power: 110, fuel: 'Бензин', consumption: 6.1 },
+      { name: '1.4 TSI', power: 150, fuel: 'Бензин', consumption: 5.3 },
+      { name: '1.8 TSI', power: 180, fuel: 'Бензин', consumption: 6.2 },
+      { name: '2.0 TSI', power: 220, fuel: 'Бензин', consumption: 6.8 },
+      { name: '2.0 TDI', power: 150, fuel: 'Дизель', consumption: 4.4 }
+    ]
   },
   {
     id: 'solaris',
@@ -57,7 +76,12 @@ const MODELS = [
     usage: ['city', 'mixed'],
     seats: 5,
     reliability: 5,
-    service: 'low'
+    service: 'low',
+    engines: [
+      { name: '1.4 MPI', power: 100, fuel: 'Бензин', consumption: 5.7 },
+      { name: '1.6 MPI', power: 123, fuel: 'Бензин', consumption: 6.3 },
+      { name: '1.6 MPI АКПП', power: 123, fuel: 'Бензин', consumption: 7.2 }
+    ]
   },
   {
     id: 'sclass',
@@ -72,7 +96,13 @@ const MODELS = [
     usage: ['highway'],
     seats: 5,
     reliability: 3,
-    service: 'high'
+    service: 'high',
+    engines: [
+      { name: 'S350 d', power: 249, fuel: 'Дизель', consumption: 6.9 },
+      { name: 'S400', power: 333, fuel: 'Бензин', consumption: 8.6 },
+      { name: 'S500', power: 455, fuel: 'Бензин', consumption: 9.1 },
+      { name: 'S500 4MATIC', power: 455, fuel: 'Бензин', consumption: 11.0 }
+    ]
   },
   {
     id: 'bmw7',
@@ -87,7 +117,13 @@ const MODELS = [
     usage: ['highway'],
     seats: 5,
     reliability: 2,
-    service: 'high'
+    service: 'high',
+    engines: [
+      { name: '730d', power: 249, fuel: 'Дизель', consumption: 5.9 },
+      { name: '740i', power: 326, fuel: 'Бензин', consumption: 7.5 },
+      { name: '750i', power: 450, fuel: 'Бензин', consumption: 9.5 },
+      { name: '750i xDrive', power: 450, fuel: 'Бензин', consumption: 11.5 }
+    ]
   },
   {
     id: 'logan',
@@ -102,7 +138,12 @@ const MODELS = [
     usage: ['city', 'mixed'],
     seats: 5,
     reliability: 5,
-    service: 'low'
+    service: 'low',
+    engines: [
+      { name: '1.6 MPI 82', power: 82, fuel: 'Бензин', consumption: 5.8 },
+      { name: '1.6 MPI 102', power: 102, fuel: 'Бензин', consumption: 6.4 },
+      { name: '1.6 MPI 113', power: 113, fuel: 'Бензин', consumption: 7.0 }
+    ]
   },
   {
     id: 'vesta',
@@ -117,7 +158,11 @@ const MODELS = [
     usage: ['city', 'mixed'],
     seats: 5,
     reliability: 4,
-    service: 'low'
+    service: 'low',
+    engines: [
+      { name: '1.6 21129', power: 106, fuel: 'Бензин', consumption: 6.5 },
+      { name: '1.8 21179', power: 122, fuel: 'Бензин', consumption: 7.5 }
+    ]
   },
   {
     id: 'gtr',
@@ -132,7 +177,11 @@ const MODELS = [
     usage: ['highway'],
     seats: 4,
     reliability: 3,
-    service: 'high'
+    service: 'high',
+    engines: [
+      { name: 'RB26DETT', power: 280, fuel: 'Бензин', consumption: 11.8 },
+      { name: 'RB26DETT N1', power: 276, fuel: 'Бензин', consumption: 13.0 }
+    ]
   },
   {
     id: 'prado',
@@ -147,7 +196,12 @@ const MODELS = [
     usage: ['mixed', 'highway'],
     seats: 7,
     reliability: 5,
-    service: 'high'
+    service: 'high',
+    engines: [
+      { name: '3.0 D-4D', power: 163, fuel: 'Дизель', consumption: 11.0 },
+      { name: '4.7 V8', power: 235, fuel: 'Бензин', consumption: 15.0 },
+      { name: '4.0 V6', power: 249, fuel: 'Бензин', consumption: 16.0 }
+    ]
   },
   {
     id: 'vaz2107',
@@ -162,7 +216,11 @@ const MODELS = [
     usage: ['city'],
     seats: 5,
     reliability: 3,
-    service: 'low'
+    service: 'low',
+    engines: [
+      { name: '1.3 2105', power: 64, fuel: 'Бензин', consumption: 7.8 },
+      { name: '1.6 2106', power: 75, fuel: 'Бензин', consumption: 10.5 }
+    ]
   },
   {
     id: 'zeekr',
@@ -177,6 +235,10 @@ const MODELS = [
     usage: ['city', 'mixed'],
     seats: 6,
     reliability: 3,
-    service: 'high'
+    service: 'high',
+    engines: [
+      { name: '2.0T PHEV', power: 898, fuel: 'Гибрид', consumption: 2.0 },
+      { name: '2.0T PHEV Hyper', power: 1400, fuel: 'Гибрид', consumption: 2.5 }
+    ]
   }
 ];

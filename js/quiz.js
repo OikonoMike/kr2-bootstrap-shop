@@ -81,13 +81,36 @@ if (quiz) {
     return score;
   }
 
-  function modelCard(model, rank, percent) {
+  function pickEngine(model, user) {
+    const engines = model.engines.slice();
+    let engine;
+
+    if (user.priority === 'power') {
+      engine = engines.sort((a, b) => b.power - a.power)[0];
+    } else if (user.priority === 'reliability') {
+      engine = engines.sort((a, b) => a.power - b.power)[0];
+    } else {
+      engine = engines.sort((a, b) => a.consumption - b.consumption)[0];
+    }
+
+    if (user.experience === 'junior' && engine.power > 150) {
+      engine = engines.sort((a, b) => a.power - b.power)[0];
+    }
+
+    if (user.budget === 'low' && engine.consumption > 8) {
+      const economy = engines
+        .filter((item) => item.consumption <= 8)
+        .sort((a, b) => a.consumption - b.consumption)[0];
+      if (economy) {
+        engine = economy;
+      }
+    }
+
+    return engine;
+  }
+
+  function modelCard(model, rank, percent, engine) {
     const labels = ['Лучший вариант', 'Второй вариант', 'Третий вариант'];
-    const numbers = [`${model.power[0]}–${model.power[1]} л.с.`, `${model.power[0]} л.с.`];
-    const powerText = model.power[0] === model.power[1] ? numbers[1] : numbers[0];
-    const consumption = model.consumption[0] === model.consumption[1]
-      ? `${model.consumption[0].toFixed(1)} л`
-      : `${model.consumption[0].toFixed(1)}–${model.consumption[1].toFixed(1)} л`;
 
     return `
       <article class="card">
@@ -104,8 +127,10 @@ if (quiz) {
             <span class="chip">${model.drive}</span>
           </div>
           <dl class="card__specs">
-            <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">${powerText}</dd></div>
-            <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">${consumption}</dd></div>
+            <div><dt class="card__spec-label">Мотор</dt><dd class="card__spec-value">${engine.name}</dd></div>
+            <div><dt class="card__spec-label">Мощность</dt><dd class="card__spec-value">${engine.power} л.с.</dd></div>
+            <div><dt class="card__spec-label">Топливо</dt><dd class="card__spec-value">${engine.fuel}</dd></div>
+            <div><dt class="card__spec-label">Расход</dt><dd class="card__spec-value">${engine.consumption.toFixed(1)} л</dd></div>
           </dl>
         </div>
         <div class="card__actions">
@@ -131,7 +156,7 @@ if (quiz) {
       : 'Пока что в нашем каталоге нет автомобилей, которые подходят на 100%. Но мы можем предложить следующие варианты — они ближе всего к вашим задачам.';
 
     resultBox.querySelector('[data-quiz-cards]').innerHTML = top
-      .map((item, index) => modelCard(item.model, index, item.percent))
+      .map((item, index) => modelCard(item.model, index, item.percent, pickEngine(item.model, user)))
       .join('');
 
     questionsBox.hidden = true;
