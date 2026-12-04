@@ -29,7 +29,7 @@
         </ul>
       </nav>
       <div class="site-header__actions">
-        <button class="icon-btn" type="button" aria-label="Поиск по сайту">
+        <button class="icon-btn" type="button" aria-label="Поиск по сайту" data-search-open>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
         </button>
         <a class="btn btn--primary btn--sm" href="quiz.html">Подобрать авто</a>
@@ -58,75 +58,24 @@
 
     <section class="section section--tight">
       <div class="container">
-        <div class="account-grid">
+        <div class="account-grid" data-account>
           <div>
             <nav class="tabs" aria-label="Разделы кабинета">
               <ul class="tabs__list">
-                <li><a class="tabs__link tabs__link--active" href="account.html">Избранное (3)</a></li>
-                <li><a class="tabs__link" href="account.html">Сравнения (1)</a></li>
-                <li><a class="tabs__link" href="account.html">История (4)</a></li>
+                <li><a class="tabs__link tabs__link--active" href="#" data-account-tab="fav">Избранное (<span data-account-count-fav>0</span>)</a></li>
+                <li><a class="tabs__link" href="#" data-account-tab="compare">Сравнения (<span data-account-count-compare>0</span>)</a></li>
+                <li><a class="tabs__link" href="#" data-account-tab="history">История (<span data-account-count-history>0</span>)</a></li>
               </ul>
             </nav>
 
-            <div class="saved-list">
-              <article class="saved-item">
-                <div class="saved-item__main">
-                  <h2 class="saved-item__title">Nissan Qashqai</h2>
-                  <p class="saved-item__meta">Кроссовер · 2014–2021 · 144 л.с.</p>
-                  <p class="saved-item__note">Посмотреть отзывы про вариатор и заднюю подвеску.</p>
-                </div>
-                <div class="card__actions" style="padding:0">
-                  <a class="btn btn--ghost btn--sm" href="catalog.html">К модели</a>
-                  <button class="btn btn--ghost btn--sm" type="button">Убрать</button>
-                </div>
-              </article>
-
-              <article class="saved-item">
-                <div class="saved-item__main">
-                  <h2 class="saved-item__title">Skoda Octavia</h2>
-                  <p class="saved-item__meta">Лифтбек · 2013–2020 · 150 л.с.</p>
-                  <p class="saved-item__note">Сравнить 1.4 TSI и 1.6 MPI по стоимости обслуживания.</p>
-                </div>
-                <div class="card__actions" style="padding:0">
-                  <a class="btn btn--ghost btn--sm" href="catalog.html">К модели</a>
-                  <button class="btn btn--ghost btn--sm" type="button">Убрать</button>
-                </div>
-              </article>
-
-              <article class="saved-item">
-                <div class="saved-item__main">
-                  <h2 class="saved-item__title">Zeekr 9X Hyper</h2>
-                  <p class="saved-item__meta">Гибридный SUV · 2025 — н. в. · 1400 л.с.</p>
-                </div>
-                <div class="card__actions" style="padding:0">
-                  <a class="btn btn--ghost btn--sm" href="catalog.html">К модели</a>
-                  <button class="btn btn--ghost btn--sm" type="button">Убрать</button>
-                </div>
-              </article>
+            <div data-account-panel="fav">
+              <div class="saved-list" data-account-fav></div>
             </div>
-
-            <div class="panel" style="margin-top:24px">
-              <h2 class="panel__title">История просмотров</h2>
-              <div class="saved-list" style="margin-top:16px">
-                <div class="saved-item">
-                  <div class="saved-item__main">
-                    <p class="saved-item__title">Skoda Octavia</p>
-                    <p class="saved-item__meta">Открыта сегодня в 14:32</p>
-                  </div>
-                </div>
-                <div class="saved-item">
-                  <div class="saved-item__main">
-                    <p class="saved-item__title">Hyundai Solaris</p>
-                    <p class="saved-item__meta">Открыта сегодня в 14:28</p>
-                  </div>
-                </div>
-                <div class="saved-item">
-                  <div class="saved-item__main">
-                    <p class="saved-item__title">Lada Vesta Cross</p>
-                    <p class="saved-item__meta">Открыта вчера в 19:05</p>
-                  </div>
-                </div>
-              </div>
+            <div data-account-panel="compare" hidden>
+              <div data-account-compare></div>
+            </div>
+            <div data-account-panel="history" hidden>
+              <div data-account-history></div>
             </div>
           </div>
 
@@ -198,5 +147,7 @@
     </div>
   </footer>
   <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

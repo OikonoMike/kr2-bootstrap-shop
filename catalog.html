@@ -68,7 +68,7 @@
         </ul>
       </nav>
       <div class="site-header__actions">
-        <button class="icon-btn" type="button" aria-label="Поиск по сайту">
+        <button class="icon-btn" type="button" aria-label="Поиск по сайту" data-search-open>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
         </button>
         <a class="btn btn--primary btn--sm" href="quiz.html">Подобрать авто</a>
@@ -100,7 +100,7 @@
 
     <section class="section section--tight">
       <div class="container">
-        <form class="filters" action="catalog.html" method="get">
+        <form class="filters" action="catalog.html" method="get" data-catalog-filters>
           <div class="filters__grid">
 
             <div class="field">
@@ -142,11 +142,12 @@
 
 
         <div class="toolbar">
-          <p class="toolbar__count">Показано <strong>12</strong> из 12 моделей</p>
+          <p class="toolbar__count">Показано <strong data-catalog-count>12</strong> из 12 моделей</p>
+          <p class="toolbar__count" data-catalog-empty hidden>Ничего не нашлось — попробуйте сбросить фильтры.</p>
         </div>
 
-        <div class="cards">
-          <article class="card" data-class="Кроссовер" data-body="SUV" data-drive="Передний / полный" data-year="2013" data-consumption="5.6">
+        <div class="cards" data-catalog-grid>
+          <article class="card" data-model="qashqai" data-model-card data-class="Кроссовер" data-body="SUV" data-drive="Передний / полный" data-year="2013" data-consumption="5.6">
             <div class="card__media" style="--media-a:#1d2b4a;--media-b:#3f6699">
               <span class="card__monogram">NQ</span>
               <span class="badge badge--popular">Популярное у читателей</span>
@@ -164,12 +165,12 @@
               </dl>
             </div>
             <div class="card__actions">
-              <a class="btn btn--ghost btn--sm" href="compare.html">Сравнить</a>
-              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-compare="qashqai">Сравнить</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-fav="qashqai">В избранное</button>
             </div>
           </article>
 
-          <article class="card" data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2010" data-consumption="5.5">
+          <article class="card" data-model="polo" data-model-card data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2010" data-consumption="5.5">
             <div class="card__media" style="--media-a:#243447;--media-b:#4b6b8a">
               <span class="card__monogram">VP</span>
               <span class="badge badge--editor">Выбор редакции</span>
@@ -187,12 +188,12 @@
               </dl>
             </div>
             <div class="card__actions">
-              <a class="btn btn--ghost btn--sm" href="compare.html">Сравнить</a>
-              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-compare="polo">Сравнить</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-fav="polo">В избранное</button>
             </div>
           </article>
 
-          <article class="card" data-class="Лифтбек" data-body="Лифтбек" data-drive="Передний" data-year="2013" data-consumption="4.4">
+          <article class="card" data-model="octavia" data-model-card data-class="Лифтбек" data-body="Лифтбек" data-drive="Передний" data-year="2013" data-consumption="4.4">
             <div class="card__media" style="--media-a:#2c3a2e;--media-b:#5d7f5a">
               <span class="card__monogram">SO</span>
               <span class="card__year">2013 — н. в.</span>
@@ -209,12 +210,12 @@
               </dl>
             </div>
             <div class="card__actions">
-              <a class="btn btn--ghost btn--sm" href="compare.html">Сравнить</a>
-              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-compare="octavia">Сравнить</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-fav="octavia">В избранное</button>
             </div>
           </article>
 
-          <article class="card" data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2017" data-consumption="5.7">
+          <article class="card" data-model="solaris" data-model-card data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2017" data-consumption="5.7">
             <div class="card__media" style="--media-a:#3a2a1f;--media-b:#8a5a34">
               <span class="card__monogram">HS</span>
               <span class="card__year">2017–2022</span>
@@ -231,12 +232,12 @@
               </dl>
             </div>
             <div class="card__actions">
-              <a class="btn btn--ghost btn--sm" href="compare.html">Сравнить</a>
-              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-compare="solaris">Сравнить</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-fav="solaris">В избранное</button>
             </div>
           </article>
 
-          <article class="card" data-class="Седан" data-body="Седан" data-drive="Задний / полный" data-year="2013" data-consumption="6.9">
+          <article class="card" data-model="sclass" data-model-card data-class="Седан" data-body="Седан" data-drive="Задний / полный" data-year="2013" data-consumption="6.9">
             <div class="card__media" style="--media-a:#1a1a1a;--media-b:#4a4a4a">
               <span class="card__monogram">MS</span>
               <span class="card__year">2013 — н. в.</span>
@@ -253,12 +254,12 @@
               </dl>
             </div>
             <div class="card__actions">
-              <a class="btn btn--ghost btn--sm" href="compare.html">Сравнить</a>
-              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-compare="sclass">Сравнить</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-fav="sclass">В избранное</button>
             </div>
           </article>
 
-          <article class="card" data-class="Седан" data-body="Седан" data-drive="Задний / полный" data-year="2015" data-consumption="5.9">
+          <article class="card" data-model="bmw7" data-model-card data-class="Седан" data-body="Седан" data-drive="Задний / полный" data-year="2015" data-consumption="5.9">
             <div class="card__media" style="--media-a:#1c2536;--media-b:#3c5a8a">
               <span class="card__monogram">B7</span>
               <span class="card__year">2015–2022</span>
@@ -275,12 +276,12 @@
               </dl>
             </div>
             <div class="card__actions">
-              <a class="btn btn--ghost btn--sm" href="compare.html">Сравнить</a>
-              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-compare="bmw7">Сравнить</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-fav="bmw7">В избранное</button>
             </div>
           </article>
 
-          <article class="card" data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2014" data-consumption="5.8">
+          <article class="card" data-model="logan" data-model-card data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2014" data-consumption="5.8">
             <div class="card__media" style="--media-a:#2b2f3a;--media-b:#6b7280">
               <span class="card__monogram">RL</span>
               <span class="card__year">2014–2022</span>
@@ -297,12 +298,12 @@
               </dl>
             </div>
             <div class="card__actions">
-              <a class="btn btn--ghost btn--sm" href="compare.html">Сравнить</a>
-              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-compare="logan">Сравнить</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-fav="logan">В избранное</button>
             </div>
           </article>
 
-          <article class="card" data-class="Универсал" data-body="Универсал" data-drive="Передний" data-year="2018" data-consumption="6.5">
+          <article class="card" data-model="vesta" data-model-card data-class="Универсал" data-body="Универсал" data-drive="Передний" data-year="2018" data-consumption="6.5">
             <div class="card__media" style="--media-a:#3a1f24;--media-b:#8f4b4b">
               <span class="card__monogram">LV</span>
               <span class="badge badge--popular">Популярное у читателей</span>
@@ -320,12 +321,12 @@
               </dl>
             </div>
             <div class="card__actions">
-              <a class="btn btn--ghost btn--sm" href="compare.html">Сравнить</a>
-              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-compare="vesta">Сравнить</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-fav="vesta">В избранное</button>
             </div>
           </article>
 
-          <article class="card" data-class="Купе" data-body="Купе" data-drive="Полный" data-year="1999" data-consumption="11.8">
+          <article class="card" data-model="gtr" data-model-card data-class="Купе" data-body="Купе" data-drive="Полный" data-year="1999" data-consumption="11.8">
             <div class="card__media" style="--media-a:#1b2b3a;--media-b:#2f6f9e">
               <span class="card__monogram">R34</span>
               <span class="card__year">1999–2002</span>
@@ -342,12 +343,12 @@
               </dl>
             </div>
             <div class="card__actions">
-              <a class="btn btn--ghost btn--sm" href="compare.html">Сравнить</a>
-              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-compare="gtr">Сравнить</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-fav="gtr">В избранное</button>
             </div>
           </article>
 
-          <article class="card" data-class="Внедорожник" data-body="Внедорожник" data-drive="Полный" data-year="1998" data-consumption="11.0">
+          <article class="card" data-model="prado" data-model-card data-class="Внедорожник" data-body="Внедорожник" data-drive="Полный" data-year="1998" data-consumption="11.0">
             <div class="card__media" style="--media-a:#2a2a1f;--media-b:#6b6b3a">
               <span class="card__monogram">LC</span>
               <span class="card__year">1998–2009</span>
@@ -364,12 +365,12 @@
               </dl>
             </div>
             <div class="card__actions">
-              <a class="btn btn--ghost btn--sm" href="compare.html">Сравнить</a>
-              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-compare="prado">Сравнить</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-fav="prado">В избранное</button>
             </div>
           </article>
 
-          <article class="card" data-class="Седан" data-body="Седан" data-drive="Задний" data-year="1982" data-consumption="7.8">
+          <article class="card" data-model="vaz2107" data-model-card data-class="Седан" data-body="Седан" data-drive="Задний" data-year="1982" data-consumption="7.8">
             <div class="card__media" style="--media-a:#33261c;--media-b:#8a6a4a">
               <span class="card__monogram">07</span>
               <span class="card__year">1982–2012</span>
@@ -386,12 +387,12 @@
               </dl>
             </div>
             <div class="card__actions">
-              <a class="btn btn--ghost btn--sm" href="compare.html">Сравнить</a>
-              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-compare="vaz2107">Сравнить</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-fav="vaz2107">В избранное</button>
             </div>
           </article>
 
-          <article class="card" data-class="Гибридный SUV" data-body="SUV" data-drive="Полный" data-year="2025" data-consumption="2.0">
+          <article class="card" data-model="zeekr" data-model-card data-class="Гибридный SUV" data-body="SUV" data-drive="Полный" data-year="2025" data-consumption="2.0">
             <div class="card__media" style="--media-a:#101a2e;--media-b:#2b4f8a">
               <span class="card__monogram">Z9</span>
               <span class="badge badge--new">Новинка</span>
@@ -409,8 +410,8 @@
               </dl>
             </div>
             <div class="card__actions">
-              <a class="btn btn--ghost btn--sm" href="compare.html">Сравнить</a>
-              <button class="btn btn--ghost btn--sm" type="button">В избранное</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-compare="zeekr">Сравнить</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-fav="zeekr">В избранное</button>
             </div>
           </article>
         </div>
@@ -469,5 +470,7 @@
     </div>
   </footer>
   <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

@@ -29,7 +29,7 @@
         </ul>
       </nav>
       <div class="site-header__actions">
-        <button class="icon-btn" type="button" aria-label="Поиск по сайту">
+        <button class="icon-btn" type="button" aria-label="Поиск по сайту" data-search-open>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
         </button>
         <a class="btn btn--primary btn--sm" href="quiz.html">Подобрать авто</a>
@@ -59,7 +59,7 @@
     <section class="section section--tight">
       <div class="container">
         <div class="calc">
-          <form class="panel" action="calculator.html" method="get">
+          <form class="panel" data-calculator>
             <h2 class="panel__title">Данные автомобиля</h2>
             <p class="panel__lead">Значения по умолчанию — для Lada Vesta Cross. Подставьте свои.</p>
             <div class="panel__body">
@@ -74,7 +74,7 @@
                 </div>
                 <div class="field">
                   <label class="field__label" for="calc-fuel">Цена топлива, ₽ за литр</label>
-                  <input class="input" id="calc-fuel" name="fuel" type="number" min="0" step="1" value="62" inputmode="decimal">
+                  <input class="input" id="calc-fuel" name="fuelPrice" type="number" min="0" step="1" value="62" inputmode="decimal">
                 </div>
                 <div class="field">
                   <label class="field__label" for="calc-engine">Тип двигателя</label>
@@ -95,37 +95,36 @@
               </div>
               <div class="filters__actions">
                 <button class="btn btn--primary" type="submit">Пересчитать</button>
-                <a class="btn btn--ghost" href="calculator.html">Сбросить</a>
+                <button class="btn btn--ghost" type="reset">Сбросить</button>
               </div>
               <p class="form-note">Расчёт примерный: не учитывает страховку, шины, парковку и ремонт. Цены топлива и обслуживания зависят от региона.</p>
             </div>
           </form>
 
           <aside class="panel result-panel" aria-label="Результат расчёта">
-            <h2 class="panel__title">Пример расчёта</h2>
-            <p class="panel__lead">Для 15 000 км в год и цены 62 ₽ за литр.</p>
+            <h2 class="panel__title">Расчёт</h2>
+            <p class="panel__lead">Меняйте значения — сумма пересчитывается сразу.</p>
             <div class="panel__body">
               <div class="result-row">
                 <span class="result-row__label">Топливо за год</span>
-                <span class="result-row__value">66 030 ₽</span>
+                <span class="result-row__value" data-calc-fuel>—</span>
               </div>
               <div class="result-row">
                 <span class="result-row__label">Обслуживание (ТО)</span>
-                <span class="result-row__value">18 000 ₽</span>
+                <span class="result-row__value" data-calc-service>—</span>
               </div>
               <div class="result-row">
                 <span class="result-row__label">Транспортный налог</span>
-                <span class="result-row__value">1 200 ₽</span>
+                <span class="result-row__value" data-calc-tax>—</span>
               </div>
               <div class="result-total">
                 <p class="result-total__label">Итого за год</p>
-                <p class="result-total__value">85 230 ₽</p>
-                <p class="result-total__note">За пять лет — около 426 150 ₽</p>
+                <p class="result-total__value" data-calc-total>—</p>
+                <p class="result-total__note" data-calc-five></p>
               </div>
             </div>
           </aside>
         </div>
-
         <div class="faq" style="margin-top:32px">
           <details>
             <summary>Как считается топливо</summary>
@@ -185,5 +184,7 @@
     </div>
   </footer>
   <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

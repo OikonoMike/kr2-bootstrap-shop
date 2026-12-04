@@ -29,7 +29,7 @@
         </ul>
       </nav>
       <div class="site-header__actions">
-        <button class="icon-btn" type="button" aria-label="Поиск по сайту">
+        <button class="icon-btn" type="button" aria-label="Поиск по сайту" data-search-open>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
         </button>
         <a class="btn btn--primary btn--sm" href="quiz.html">Подобрать авто</a>
@@ -57,70 +57,7 @@
 
     <section class="section section--tight">
       <div class="container">
-        <div class="table-wrap">
-          <table class="compare-table">
-            <caption class="visually-hidden">Сравнение Nissan Qashqai, Skoda Octavia и Hyundai Solaris</caption>
-            <thead>
-              <tr>
-                <th scope="col">Характеристика</th>
-                <th scope="col">Nissan Qashqai</th>
-                <th scope="col">Skoda Octavia</th>
-                <th scope="col">Hyundai Solaris</th>
-              </tr>
-            </thead>
-            <tbody>
-
-              <tr>
-                <th scope="row">Кузов</th>
-                <td>SUV</td>
-                <td>Лифтбек</td>
-                <td>Седан</td>
-              </tr>
-              <tr>
-                <th scope="row">Привод</th>
-                <td class="is-best">Передний / полный</td>
-                <td>Передний</td>
-                <td>Передний</td>
-              </tr>
-              <tr>
-                <th scope="row">Двигатель</th>
-                <td>1.2 DIG-T</td>
-                <td>1.4 TSI</td>
-                <td>1.6 MPI</td>
-              </tr>
-              <tr>
-                <th scope="row">Мощность</th>
-                <td>115 л.с.</td>
-                <td class="is-best">150 л.с.</td>
-                <td>123 л.с.</td>
-              </tr>
-              <tr>
-                <th scope="row">Расход, л на 100 км</th>
-                <td>5,6</td>
-                <td class="is-best">5,3</td>
-                <td>6,3</td>
-              </tr>
-              <tr>
-                <th scope="row">Топливо</th>
-                <td>Бензин</td>
-                <td>Бензин</td>
-                <td>Бензин</td>
-              </tr>
-              <tr>
-                <th scope="row">Годы выпуска</th>
-                <td class="is-best">2013 — н. в.</td>
-                <td class="is-best">2013 — н. в.</td>
-                <td>2017–2022</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="filters__actions">
-          <button class="btn btn--primary" type="button">Добавить модель</button>
-          <a class="btn btn--ghost" href="catalog.html">Выбрать из каталога</a>
-          <a class="btn btn--ghost" href="calculator.html">Посчитать стоимость владения</a>
-        </div>
+        <div data-compare-root></div>
 
         <div class="faq" style="margin-top:32px">
           <details>
@@ -185,5 +122,7 @@
     </div>
   </footer>
   <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
