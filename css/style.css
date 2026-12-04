@@ -1310,7 +1310,9 @@ textarea.input {
 }
 
 .quiz__question legend {
-  padding: 0 6px;
+  float: left;
+  width: 100%;
+  padding: 0 0 12px;
   font-size: 18px;
   font-weight: 650;
 }
@@ -1319,6 +1321,10 @@ textarea.input {
   color: var(--muted);
   font-weight: 500;
   margin-right: 8px;
+}
+
+.quiz__question .options {
+  clear: both;
 }
 
 .options {
