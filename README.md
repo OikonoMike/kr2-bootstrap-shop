@@ -23,6 +23,9 @@
 | `account.html` | Личный кабинет: избранное, сохранённые сравнения, история |
 | `contacts.html` | Контакты и форма обратной связи |
 | `404.html` | Страница ошибки |
+| `models/*.html` | 12 отдельных страниц моделей: моторы, характеристики, цены |
+
+Страницы моделей собираются скриптом `build-models.cjs` из `js/data.js`, поэтому данные правятся в одном месте.
 
 ## Структура
 
@@ -37,11 +40,20 @@ kr2-bootstrap-shop/
 ├── account.html
 ├── contacts.html
 ├── 404.html
-├── favicon.svg
+├── models/
+│   ├── qashqai.html
+│   ├── polo.html
+│   └── … всего 12
 ├── css/
 │   └── style.css
 ├── js/
-│   └── data.js
+│   ├── data.js
+│   └── quiz.js
+├── vendor/
+│   ├── bootstrap.min.css
+│   └── bootstrap.bundle.min.js
+├── build-models.cjs
+├── favicon.svg
 └── README.md
 ```
 
