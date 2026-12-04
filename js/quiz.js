@@ -115,7 +115,7 @@ if (quiz) {
     return `
       <article class="card">
         <div class="card__media" style="--media-a:#1d2b4a;--media-b:#3f6699">
-          <svg class="card__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-${model.body}"></use></svg>
+          <span class="card__monogram">${model.monogram}</span>
           <span class="badge badge--rank">${rank + 1} место · ${labels[rank]}</span>
           <span class="card__year">${model.years}</span>
         </div>

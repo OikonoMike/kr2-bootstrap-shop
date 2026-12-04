@@ -2,6 +2,7 @@ const MODELS = [
   {
     id: 'qashqai',
     name: 'Nissan Qashqai',
+    monogram: 'NQ',
     klass: 'Кроссовер',
     body: 'suv',
     bodyName: 'SUV',
@@ -24,6 +25,7 @@ const MODELS = [
   {
     id: 'polo',
     name: 'Volkswagen Polo',
+    monogram: 'VP',
     klass: 'Седан',
     body: 'sedan',
     bodyName: 'Седан',
@@ -44,6 +46,7 @@ const MODELS = [
   {
     id: 'octavia',
     name: 'Skoda Octavia',
+    monogram: 'SO',
     klass: 'Лифтбек',
     body: 'liftback',
     bodyName: 'Лифтбек',
@@ -66,6 +69,7 @@ const MODELS = [
   {
     id: 'solaris',
     name: 'Hyundai Solaris',
+    monogram: 'HS',
     klass: 'Седан',
     body: 'sedan',
     bodyName: 'Седан',
@@ -86,6 +90,7 @@ const MODELS = [
   {
     id: 'sclass',
     name: 'Mercedes-Benz S-class W222',
+    monogram: 'MS',
     klass: 'Седан',
     body: 'sedan',
     bodyName: 'Седан',
@@ -107,6 +112,7 @@ const MODELS = [
   {
     id: 'bmw7',
     name: 'BMW 7-серия G11',
+    monogram: 'B7',
     klass: 'Седан',
     body: 'sedan',
     bodyName: 'Седан',
@@ -128,6 +134,7 @@ const MODELS = [
   {
     id: 'logan',
     name: 'Renault Logan',
+    monogram: 'RL',
     klass: 'Седан',
     body: 'sedan',
     bodyName: 'Седан',
@@ -148,6 +155,7 @@ const MODELS = [
   {
     id: 'vesta',
     name: 'Lada Vesta Cross',
+    monogram: 'LV',
     klass: 'Универсал',
     body: 'wagon',
     bodyName: 'Универсал',
@@ -167,6 +175,7 @@ const MODELS = [
   {
     id: 'gtr',
     name: 'Nissan Skyline GT-R R34',
+    monogram: 'R34',
     klass: 'Купе',
     body: 'coupe',
     bodyName: 'Купе',
@@ -186,6 +195,7 @@ const MODELS = [
   {
     id: 'prado',
     name: 'Toyota Land Cruiser Prado 100',
+    monogram: 'LC',
     klass: 'Внедорожник',
     body: 'suv',
     bodyName: 'Внедорожник',
@@ -206,6 +216,7 @@ const MODELS = [
   {
     id: 'vaz2107',
     name: 'ВАЗ 2107',
+    monogram: '07',
     klass: 'Седан',
     body: 'sedan',
     bodyName: 'Седан',
@@ -225,6 +236,7 @@ const MODELS = [
   {
     id: 'zeekr',
     name: 'Zeekr 9X Hyper',
+    monogram: 'Z9',
     klass: 'Гибридный SUV',
     body: 'suv',
     bodyName: 'SUV',

@@ -161,7 +161,7 @@ const relatedCards = (model) => {
   return list.map((item) => `            <div class="col-12 col-md-6 col-lg-4">
               <article class="card h-100">
                 <div class="card__media" style="--media-a:#1d2b4a;--media-b:#3f6699">
-                  <svg class="card__silhouette" viewBox="0 0 160 64" aria-hidden="true"><use href="#body-${item.body}"></use></svg>
+                  <span class="card__monogram">${item.monogram}</span>
                   <span class="card__year">${item.years}</span>
                 </div>
                 <div class="card__body">
