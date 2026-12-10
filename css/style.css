@@ -2404,3 +2404,27 @@ body {
   border-color: #6d9bff;
   color: #fff;
 }
+
+.site-footer__social[aria-label*="Telegram"] {
+  border-color: rgba(34, 158, 217, 0.55);
+  color: #229ed9;
+}
+
+.site-footer__social[aria-label*="Telegram"]:hover {
+  border-color: #229ed9;
+  color: #229ed9;
+}
+
+.site-footer__social[aria-label*="ВКонтакте"] {
+  border-color: rgba(0, 119, 255, 0.55);
+  color: #0077ff;
+}
+
+.site-footer__social[aria-label*="ВКонтакте"]:hover {
+  border-color: #0077ff;
+  color: #0077ff;
+}
+
+.site-footer__icon {
+  color: #6d9bff;
+}
