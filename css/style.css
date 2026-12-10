@@ -2355,16 +2355,52 @@ body {
   padding: 0;
 }
 
-.site-footer__socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.site-footer__contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #c3cee4;
+  font: inherit;
+  text-align: left;
 }
 
-.site-footer__socials a {
+.site-footer__contact:hover {
+  color: #fff;
+}
+
+.site-footer__icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.site-footer__socials {
+  display: flex;
+  gap: 8px;
+}
+
+.site-footer__social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: transparent;
   color: #c3cee4;
 }
 
-.site-footer__socials a:hover {
+.site-footer__social svg {
+  width: 18px;
+  height: 18px;
+}
+
+.site-footer__social:hover {
+  border-color: #6d9bff;
   color: #fff;
 }

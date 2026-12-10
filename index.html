@@ -13,7 +13,7 @@
     } catch (error) {}
   </script>
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -451,10 +451,13 @@
           <p class="site-footer__title">Контакты</p>
           <ul class="site-footer__list">
             <li>Москва, проспект Вернадского, 78</li>
-            <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+            <li><button class="site-footer__contact" type="button">+7 (495) 123-45-67</button></li>
             <li>Пн–Пт, 10:00–19:00</li>
-            <li><a href="mailto:hello@autogid.example">hello@autogid.example</a></li>
-            <li class="site-footer__socials"><a href="https://t.me/autogid" aria-label="АвтоГид в Telegram">Telegram</a><a href="https://vk.com/autogid" aria-label="АвтоГид во ВКонтакте">ВКонтакте</a></li>
+            <li><button class="site-footer__contact" type="button"><svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>hello@autogid.example</button></li>
+            <li class="site-footer__socials">
+              <button class="site-footer__social" type="button" aria-label="АвтоГид в Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.3 2.9 10.6c-.9.3-.9 1.5.1 1.8l4.6 1.4 1.7 5.4c.2.7 1.1.9 1.6.3l2.4-2.5 4.4 3.2c.6.4 1.4.1 1.6-.6l3-14.6c.2-.9-.7-1.6-1.6-1.2zM9.4 13.6l8.3-5.6-6.6 6.6-.3 2.7-1.4-3.7z"/></svg></button>
+              <button class="site-footer__social" type="button" aria-label="АвтоГид во ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-size="10" font-weight="700" font-family="Arial, sans-serif">VK</text></svg></button>
+            </li>
           </ul>
         </div>
         <div>
@@ -470,7 +473,7 @@
     </div>
   </footer>
   <script src="vendor/bootstrap.bundle.min.js"></script>
-  <script src="js/data.js?v=9"></script>
-  <script src="js/app.js?v=9"></script>
+  <script src="js/data.js?v=10"></script>
+  <script src="js/app.js?v=10"></script>
 </body>
 </html>
