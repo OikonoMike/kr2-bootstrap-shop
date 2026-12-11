@@ -168,12 +168,12 @@ const header = `<header class="site-header">
 const footer = `<footer class="site-footer">
     <div class="container">
       <div class="site-footer__grid">
-        <div>
+        <div class="site-footer__brand">
           <a class="logo" href="../index.html">
             <img class="logo__icon" src="../favicon.svg" alt="" width="34" height="34">
             <span class="logo__name">Авто<span>Гид</span></span>
           </a>
-          <p class="site-footer__text">Информационный сервис подбора автомобилей. Не продаём машины и не размещаем объявления — только характеристики, сравнения и расчёты.</p>
+          <p class="site-footer__text">Информационный сервис подбора автомобилей: характеристики, сравнения и расчёты. Не продаём машины и не размещаем объявления.</p>
         </div>
         <div>
           <p class="site-footer__title">Разделы</p>
@@ -185,7 +185,6 @@ const footer = `<footer class="site-footer">
             <li><a href="../calculator.html">Калькулятор</a></li>
             <li><a href="../quiz.html">Подбор авто</a></li>
             <li><a href="../account.html">Личный кабинет</a></li>
-            <li><a href="../contacts.html">Контакты</a></li>
           </ul>
         </div>
         <div>
@@ -200,11 +199,6 @@ const footer = `<footer class="site-footer">
               <button class="site-footer__social" type="button" aria-label="АвтоГид во ВКонтакте"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-size="10" font-weight="700" font-family="Arial, sans-serif">VK</text></svg></button>
             </li>
           </ul>
-        </div>
-        <div>
-          <p class="site-footer__title">Связаться</p>
-          <p class="site-footer__text">Вопрос по модели или ошибка в характеристиках — напишите редакции.</p>
-          <a class="btn btn--light btn--sm site-footer__cta" href="../contacts.html">Написать редакции</a>
         </div>
       </div>
       <div class="site-footer__bottom">
