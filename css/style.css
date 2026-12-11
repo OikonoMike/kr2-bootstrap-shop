@@ -2486,28 +2486,40 @@ body {
   padding-bottom: 72px;
 }
 
-/* Десктоп: логотип, меню справа и иконки в одну строку */
-@media (min-width: 1241px) {
-  .site-header__inner {
-    align-items: center;
-    gap: 20px;
-  }
+/* Две строки: логотип и иконки, ниже меню справа */
+.site-header__inner {
+  align-items: center;
+  gap: 8px 20px;
+  padding-block: 10px;
+}
 
-  .site-header .nav {
-    order: 0;
-    flex: 1 1 auto;
-    flex-basis: auto;
-  }
+.site-header .nav {
+  order: 3;
+  flex: 1 1 100%;
+  flex-basis: 100%;
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
 
-  .site-header .nav__list {
-    width: 100%;
-    justify-content: flex-end;
-  }
+.site-header .nav__list {
+  width: 100%;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  overflow-x: auto;
 }
 
 @media (max-width: 900px) {
   .site-header .nav__list {
     flex-wrap: nowrap;
     overflow-x: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-header .nav__list {
+    width: max-content;
+    min-width: 100%;
+    justify-content: flex-start;
   }
 }
