@@ -2080,11 +2080,9 @@ body.is-locked {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 20px;
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  width: 48px;
+  height: 48px;
+  padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 999px;
   background: var(--dark);
@@ -2107,8 +2105,54 @@ body.is-locked {
 }
 
 .to-top svg {
+  width: 20px;
+  height: 20px;
+}
+
+.fav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(120, 140, 170, 0.45);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.fav-btn svg {
   width: 18px;
   height: 18px;
+}
+
+.fav-btn:hover {
+  border-color: #e2564f;
+  color: #e2564f;
+}
+
+.fav-btn.is-active {
+  border-color: #e2564f;
+  background: rgba(226, 86, 79, 0.12);
+  color: #e2564f;
+}
+
+.fav-btn.is-active svg {
+  fill: currentColor;
+}
+
+.filters__actions .fav-btn {
+  width: 46px;
+  height: 46px;
+}
+
+.site-footer__line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* Toast */
@@ -2521,5 +2565,37 @@ body {
     width: max-content;
     min-width: 100%;
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-header__inner {
+    gap: 8px 12px;
+  }
+
+  .site-header__actions {
+    gap: 6px;
+  }
+
+  .site-header__actions .btn--primary {
+    display: none;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .icon-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .logo__name {
+    font-size: 18px;
+  }
+
+  .card__actions .fav-btn {
+    align-self: flex-start;
   }
 }

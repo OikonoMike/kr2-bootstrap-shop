@@ -144,8 +144,10 @@ const syncCardButtons = () => {
   document.querySelectorAll('[data-fav]').forEach((button) => {
     const active = favorites.includes(button.dataset.fav);
     button.classList.toggle('is-active', active);
-    button.textContent = active ? 'В избранном' : 'В избранное';
     button.setAttribute('aria-pressed', String(active));
+    const label = active ? 'Убрать из избранного' : 'Добавить в избранное';
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', active ? 'В избранном' : 'В избранное');
   });
 
   document.querySelectorAll('[data-compare]').forEach((button) => {
@@ -475,7 +477,7 @@ const bindAccount = () => {
           </div>
           <div class="card__actions" style="padding:0">
             <a class="btn btn--ghost btn--sm" href="models/${model.id}.html">К модели</a>
-            <button class="btn btn--ghost btn--sm" type="button" data-fav="${model.id}">Убрать</button>
+            <button class="fav-btn" type="button" data-fav="${model.id}" aria-pressed="false" aria-label="Убрать из избранного" title="В избранном"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
           </div>
         </article>`).join('')
       : '<p class="panel__lead">Пока пусто. Добавьте модели в каталоге — они появятся здесь.</p>';
@@ -597,7 +599,7 @@ const buildToTop = () => {
   button.type = 'button';
   button.className = 'to-top';
   button.setAttribute('aria-label', 'Наверх');
-  button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V6"/><path d="M6 12l6-6 6 6"/></svg><span>Наверх</span>';
+  button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V6"/><path d="M6 12l6-6 6 6"/></svg>';
   document.body.appendChild(button);
 
   const sync = () => {
@@ -612,6 +614,53 @@ const buildToTop = () => {
   sync();
 };
 
+/* Анимация-счётчик «АвтоГид в цифрах» */
+
+const buildCounters = () => {
+  const nodes = Array.from(document.querySelectorAll('[data-count]'));
+  if (!nodes.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const run = (node) => {
+    if (node.dataset.counted === 'true') return;
+    node.dataset.counted = 'true';
+    const target = Number(node.dataset.count);
+    if (!Number.isFinite(target)) return;
+    if (reduce) {
+      node.textContent = String(target);
+      return;
+    }
+    const duration = 1100;
+    const started = performance.now();
+    const tick = (now) => {
+      const progress = Math.min(1, (now - started) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      node.textContent = String(Math.round(target * eased));
+      if (progress < 1) {
+        window.requestAnimationFrame(tick);
+      } else {
+        node.textContent = String(target);
+      }
+    };
+    window.requestAnimationFrame(tick);
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    nodes.forEach(run);
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      run(entry.target);
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.5 });
+
+  nodes.forEach((node) => observer.observe(node));
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   buildSearch();
   bindCards();
@@ -622,6 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
   bindCalculator();
   trackModelPage();
   buildToTop();
+  buildCounters();
 });
 
 /* Тема */

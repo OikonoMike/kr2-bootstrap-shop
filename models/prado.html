@@ -13,7 +13,7 @@
     } catch (error) {}
   </script>
   <link rel="stylesheet" href="../vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="../css/style.css?v=19">
+  <link rel="stylesheet" href="../css/style.css?v=20">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -68,7 +68,6 @@
           <li><a class="nav__link" href="../index.html">Главная</a></li>
           <li><a class="nav__link" href="../catalog.html">Каталог</a></li>
           <li><a class="nav__link" href="../reviews.html">Обзоры</a></li>
-          <li><a class="nav__link" href="../calculator.html">Калькулятор</a></li>
           <li><a class="nav__link" href="../contacts.html">Контакты</a></li>
         </ul>
       </nav>
@@ -76,7 +75,6 @@
         <button class="icon-btn" type="button" aria-label="Поиск по сайту">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
         </button>
-        <a class="icon-btn" href="../compare.html" aria-label="Сравнение автомобилей"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></a>
         <a class="btn btn--primary btn--sm" href="../quiz.html">Подобрать авто</a>
         <button class="icon-btn icon-btn--badge" type="button" aria-label="Уведомления: 3 новых">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg>
@@ -129,7 +127,7 @@
               </div>
               <div class="filters__actions">
                 <button class="btn btn--primary" type="button" data-compare="prado">Сравнить</button>
-                <button class="btn btn--ghost" type="button" data-fav="prado">В избранное</button>
+                <button class="fav-btn" type="button" data-fav="prado" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
                 <a class="btn btn--ghost" href="../quiz.html">Подобрать похожее</a>
               </div>
             </div>
@@ -303,18 +301,14 @@
             <li><a href="../index.html">Главная</a></li>
             <li><a href="../catalog.html">Каталог</a></li>
             <li><a href="../reviews.html">Обзоры</a></li>
-            <li><a href="../compare.html">Сравнение</a></li>
-            <li><a href="../calculator.html">Калькулятор</a></li>
-            <li><a href="../quiz.html">Подбор авто</a></li>
-            <li><a href="../account.html">Личный кабинет</a></li>
           </ul>
         </div>
         <div>
           <p class="site-footer__title">Контакты</p>
           <ul class="site-footer__list">
-            <li>Москва, проспект Вернадского, 78</li>
-            <li><button class="site-footer__contact" type="button">+7 (495) 123-45-67</button></li>
-            <li>Пн–Пт, 10:00–19:00</li>
+            <li class="site-footer__line"><svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Москва, проспект Вернадского, 78</span></li>
+            <li><button class="site-footer__contact" type="button"><svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6.4 3.5h3l1.5 3.7-2 1.4a10 10 0 0 0 5.5 5.5l1.4-2 3.7 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.4 5.7a2 2 0 0 1 2-2.2Z"/></svg>+7 (495) 123-45-67</button></li>
+            <li class="site-footer__line"><svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span>Пн–Пт, 10:00–19:00</span></li>
             <li><button class="site-footer__contact" type="button"><svg class="site-footer__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>hello@autogid.example</button></li>
             <li class="site-footer__socials">
               <button class="site-footer__social" type="button" aria-label="АвтоГид в Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.3 2.9 10.6c-.9.3-.9 1.5.1 1.8l4.6 1.4 1.7 5.4c.2.7 1.1.9 1.6.3l2.4-2.5 4.4 3.2c.6.4 1.4.1 1.6-.6l3-14.6c.2-.9-.7-1.6-1.6-1.2zM9.4 13.6l8.3-5.6-6.6 6.6-.3 2.7-1.4-3.7z"/></svg></button>
@@ -324,14 +318,14 @@
         </div>
       </div>
       <div class="site-footer__bottom">
-        <p>© 2026 АвтоГид. Все права защищены. Учебный проект.</p>
+        <p>© 2026 АвтоГид. Все права защищены.</p>
         <p><a href="../contacts.html#privacy">Политика конфиденциальности</a></p>
       </div>
     </div>
   </footer>
 
-  <script src="../js/data.js"></script>
-  <script src="../js/app.js"></script>
+  <script src="../js/data.js?v=12"></script>
+  <script src="../js/app.js?v=12"></script>
   <script src="../vendor/bootstrap.bundle.min.js"></script>
 </body>
 </html>
