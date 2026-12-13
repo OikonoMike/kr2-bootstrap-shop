@@ -118,15 +118,3 @@ kr2-bootstrap-shop/
 
 ФИО: *Слепцов Михаил Романович* \
 Группа: *ЭФБО-09-25*
-
-## Фотографии моделей
-
-Изображения взяты с Wikimedia Commons и cropped/обработаны для карточек (единый кадр 900x506).
-
-- Nissan Qashqai, Mercedes S-class, BMW 7, Nissan GT-R, Toyota Prado, ВАЗ 2107 — сгенерированные иллюстрации.
-- Volkswagen Polo — [File:2011 Volkswagen Polo Sedan front.jpg](https://commons.wikimedia.org/wiki/File:2011_Volkswagen_Polo_Sedan_front.jpg), автор LuvsMG481, CC BY-SA 4.0.
-- Skoda Octavia — [File:Škoda Octavia III 01 China 2014-04-24.jpg](https://commons.wikimedia.org/wiki/File:%C5%A0koda_Octavia_III_01_China_2014-04-24.jpg), автор Navigator84, CC BY-SA 4.0.
-- Hyundai Solaris — [File:Hyundai Solaris (HC) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Hyundai_Solaris_(HC)_(cropped).jpg), автор Milhouse35, CC BY-SA 4.0.
-- Renault Logan — [File:Renault Logan 001.jpg](https://commons.wikimedia.org/wiki/File:Renault_Logan_001.jpg), автор DestinationFearFan, CC BY 4.0.
-- Lada Vesta Cross — [File:2025 Lada Vesta Cross white side.jpg](https://commons.wikimedia.org/wiki/File:2025_Lada_Vesta_Cross_%D0%90GF_L%D0%90%D0%92_D%D0%A1%D0%92%D0%90%D0%90%D0%90_white_side.jpg), автор Throwawayacc222, CC0.
-- Zeekr 7X — [File:Zeekr 7X 002.jpg](https://commons.wikimedia.org/wiki/File:Zeekr_7X_002.jpg), автор JustAnotherCarDesigner, CC0.
