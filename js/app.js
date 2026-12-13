@@ -512,21 +512,28 @@ const bindAccount = () => {
   const renderFav = () => {
     const favorites = State.favorites.map(modelById).filter(Boolean);
     root.querySelector('[data-account-fav]').innerHTML = favorites.length
-      ? favorites.map((model) => `
-        <article class="saved-item">
-          <div class="saved-item__main">
-            <h3 class="saved-item__title"><a href="models/${model.id}.html">${model.name}</a></h3>
-            <p class="saved-item__meta">${model.bodyName} · ${model.drive} · ${model.years}</p>
+      ? `<div class="saved-grid">${favorites.map((model) => `
+        <article class="card saved-card">
+          <a class="card__media" href="models/${model.id}.html">
+            <img class="card__media-img" src="images/models/${model.id}.jpg" alt="${model.name}" width="900" height="506">
+            <span class="card__year">${model.years}</span>
+          </a>
+          <div class="card__body">
+            <h3 class="card__title"><a href="models/${model.id}.html">${model.name}</a></h3>
+            <div class="card__meta">
+              <span class="chip">${model.bodyName}</span>
+              <span class="chip">${model.drive}</span>
+            </div>
             <label class="field saved-item__note-field">
               <span class="field__label">Моя заметка</span>
               <input class="input" type="text" value="${(State.notes[model.id] || '').replace(/"/g, '&quot;')}" placeholder="Что проверить перед покупкой" data-note="${model.id}">
             </label>
           </div>
-          <div class="card__actions" style="padding:0">
+          <div class="card__actions">
             <a class="btn btn--ghost btn--sm" href="models/${model.id}.html">К модели</a>
-            <button class="fav-btn" type="button" data-fav="${model.id}" aria-pressed="false" aria-label="Убрать из избранного" title="В избранном"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
+            <button class="fav-btn is-active" type="button" data-fav="${model.id}" aria-pressed="true" aria-label="Убрать из избранного" title="В избранном"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
           </div>
-        </article>`).join('')
+        </article>`).join('')}</div>`
       : '<p class="panel__lead">Пока пусто. Добавьте модели в каталоге — они появятся здесь.</p>';
   };
 
@@ -637,6 +644,79 @@ const trackModelPage = () => {
   State.pushHistory(page.dataset.modelPage);
 };
 
+/* Уведомления в шапке */
+
+const buildNotifications = () => {
+  const bell = document.querySelector('.site-header__actions button[aria-label^="Уведомления"]');
+  if (!bell || document.getElementById('header-notifications')) return;
+
+  const base = window.location.pathname.includes('/models/') ? '../' : '';
+  const panel = document.createElement('div');
+  panel.className = 'notifications';
+  panel.id = 'header-notifications';
+  panel.hidden = true;
+  panel.innerHTML = `
+    <div class="notifications__head">
+      <p>Уведомления</p>
+      <span>3 новых</span>
+    </div>
+    <ul class="notifications__list">
+      <li>
+        <a class="notifications__item" href="${base}reviews.html">
+          <span class="notifications__dot" aria-hidden="true"></span>
+          <span>
+            <strong>Новый обзор BMW 7-серии G11</strong>
+            <small>Что проверить в подвеске и салоне перед покупкой</small>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="notifications__item" href="${base}reviews.html">
+          <span class="notifications__dot" aria-hidden="true"></span>
+          <span>
+            <strong>Разбор Zeekr 9X Hyper</strong>
+            <small>Расход, запас хода и стоимость обслуживания</small>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="notifications__item" href="${base}reviews.html">
+          <span class="notifications__dot" aria-hidden="true"></span>
+          <span>
+            <strong>Обновили обзор Nissan Qashqai</strong>
+            <small>Добавили моторы и актуальные цены</small>
+          </span>
+        </a>
+      </li>
+    </ul>
+    <a class="notifications__all" href="${base}reviews.html">Все обзоры →</a>`;
+
+  bell.setAttribute('aria-expanded', 'false');
+  bell.setAttribute('aria-controls', 'header-notifications');
+  bell.insertAdjacentElement('afterend', panel);
+
+  const close = () => {
+    panel.hidden = true;
+    bell.setAttribute('aria-expanded', 'false');
+  };
+
+  bell.addEventListener('click', (event) => {
+    event.stopPropagation();
+    panel.hidden = !panel.hidden;
+    bell.setAttribute('aria-expanded', String(!panel.hidden));
+  });
+
+  panel.addEventListener('click', (event) => event.stopPropagation());
+
+  document.addEventListener('click', () => {
+    if (!panel.hidden) close();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) close();
+  });
+};
+
 /* Инициализация */
 
 /* Кнопка «Наверх» */
@@ -719,6 +799,7 @@ document.addEventListener('DOMContentLoaded', () => {
   trackModelPage();
   buildToTop();
   buildCounters();
+  buildNotifications();
 });
 
 /* Тема */

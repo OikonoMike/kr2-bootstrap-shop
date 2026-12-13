@@ -184,6 +184,7 @@ const footer = `<footer class="site-footer">
             <li><a href="../index.html">Главная</a></li>
             <li><a href="../catalog.html">Каталог</a></li>
             <li><a href="../reviews.html">Обзоры</a></li>
+            <li><a href="../contacts.html">Контакты</a></li>
           </ul>
         </div>
         <div>
@@ -268,7 +269,7 @@ for (const model of models) {
     } catch (error) {}
   </script>
   <link rel="stylesheet" href="../vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="../css/style.css?v=21">
+  <link rel="stylesheet" href="../css/style.css?v=24">
 </head>
 <body>
   ${sprite}
@@ -410,7 +411,7 @@ ${relatedCards(model)}
   ${footer}
 
   <script src="../js/data.js?v=12"></script>
-  <script src="../js/app.js?v=13"></script>
+  <script src="../js/app.js?v=14"></script>
   <script src="../vendor/bootstrap.bundle.min.js"></script>
 </body>
 </html>
