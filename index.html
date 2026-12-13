@@ -13,7 +13,7 @@
     } catch (error) {}
   </script>
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -71,11 +71,15 @@
         </ul>
       </nav>
       <div class="site-header__actions">
+        <a class="btn btn--primary btn--sm" href="quiz.html">Подобрать авто</a>
         <button class="icon-btn" type="button" aria-label="Поиск по сайту" data-search-open>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
         </button>
         <a class="icon-btn" href="compare.html" aria-label="Сравнение автомобилей"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></a>
-        <a class="btn btn--primary btn--sm" href="quiz.html">Подобрать авто</a>
+        <a class="icon-btn icon-btn--badge icon-btn--fav" href="account.html" aria-label="Избранное">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg>
+          <span class="icon-btn__badge" data-fav-count hidden>0</span>
+        </a>
         <button class="icon-btn icon-btn--badge" type="button" aria-label="Уведомления: 3 новых">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg>
           <span class="icon-btn__badge">3</span>
@@ -141,17 +145,17 @@
       <div class="container">
         <div class="quiz-teaser">
           <div class="quiz-teaser__content">
-            <p class="eyebrow">Подбор</p>
+            <p class="eyebrow">Квиз</p>
             <h2 class="section__title">Подберём машину за две минуты</h2>
-            <p class="section__lead">Пять вопросов: где ездите, стаж, число пассажиров, приоритет и бюджет обслуживания. В конце — три модели с конкретным мотором.</p>
+            <p class="section__lead">Семь вопросов: где ездите, стаж, число пассажиров, кузов, свежесть машины, приоритет и бюджет обслуживания. В конце — три модели с конкретным мотором.</p>
             <div class="quiz-teaser__chips">
               <span class="chip">Город или трасса</span>
-              <span class="chip">Сколько пассажиров</span>
+              <span class="chip">Кузов и свежесть</span>
               <span class="chip">Бюджет обслуживания</span>
             </div>
           </div>
           <div class="quiz-teaser__actions">
-            <a class="btn btn--primary" href="quiz.html">Начать подбор</a>
+            <a class="btn btn--primary" href="quiz.html">Пройти квиз</a>
             <a class="btn btn--ghost" href="catalog.html">Сначала каталог</a>
           </div>
         </div>
@@ -245,7 +249,7 @@
         <div class="cards">
           <article class="card" data-model="catalog" data-model-card>
             <div class="card__media" style="--media-a:#1d2b4a;--media-b:#3f6699">
-              <span class="card__monogram">NQ</span>
+              <img class="card__media-img" src="images/models/qashqai.jpg" alt="Nissan Qashqai" width="900" height="506">
               <span class="badge badge--popular">Популярное у читателей</span>
               <span class="card__year">2013 — н. в.</span>
             </div>
@@ -268,7 +272,7 @@
 
           <article class="card" data-model="catalog" data-model-card>
             <div class="card__media" style="--media-a:#243447;--media-b:#4b6b8a">
-              <span class="card__monogram">VP</span>
+              <img class="card__media-img" src="images/models/polo.jpg" alt="Volkswagen Polo" width="900" height="506">
               <span class="badge badge--editor">Выбор редакции</span>
               <span class="card__year">2010–2020</span>
             </div>
@@ -291,7 +295,7 @@
 
           <article class="card" data-model="catalog" data-model-card>
             <div class="card__media" style="--media-a:#2c3a2e;--media-b:#5d7f5a">
-              <span class="card__monogram">SO</span>
+              <img class="card__media-img" src="images/models/octavia.jpg" alt="Skoda Octavia" width="900" height="506">
               <span class="card__year">2013 — н. в.</span>
             </div>
             <div class="card__body">
@@ -313,7 +317,7 @@
 
           <article class="card" data-model="catalog" data-model-card>
             <div class="card__media" style="--media-a:#3a2a1f;--media-b:#8a5a34">
-              <span class="card__monogram">HS</span>
+              <img class="card__media-img" src="images/models/solaris.jpg" alt="Hyundai Solaris" width="900" height="506">
               <span class="card__year">2017–2022</span>
             </div>
             <div class="card__body">
@@ -335,7 +339,7 @@
 
           <article class="card" data-model="catalog" data-model-card>
             <div class="card__media" style="--media-a:#1a1a1a;--media-b:#4a4a4a">
-              <span class="card__monogram">MS</span>
+              <img class="card__media-img" src="images/models/sclass.jpg" alt="Mercedes-Benz S-class W222" width="900" height="506">
               <span class="card__year">2013–2020</span>
             </div>
             <div class="card__body">
@@ -357,7 +361,7 @@
 
           <article class="card" data-model="catalog" data-model-card>
             <div class="card__media" style="--media-a:#101a2e;--media-b:#2b4f8a">
-              <span class="card__monogram">Z9</span>
+              <img class="card__media-img" src="images/models/zeekr.jpg" alt="Zeekr 9X Hyper" width="900" height="506">
               <span class="badge badge--new">Новинка</span>
               <span class="card__year">2025 — н. в.</span>
             </div>
@@ -412,12 +416,12 @@
     <section class="cta">
       <div class="container cta__inner">
         <div>
-          <h2 class="cta__title">Не знаете, с чего начать? Пройдите подбор за две минуты</h2>
-          <p class="cta__text">Пять вопросов о городе, стаже и бюджете — и мы покажем три модели, которые подходят под ваши задачи.</p>
+          <h2 class="cta__title">Посчитайте, во сколько обойдётся машина за год</h2>
+          <p class="cta__text">Топливо, обслуживание, налог и остаточная стоимость — калькулятор считает по вашим данным и сохраняет введённое между страницами.</p>
         </div>
         <div class="cta__actions">
-          <a class="btn btn--primary" href="quiz.html">Пройти квиз</a>
-          <a class="btn btn--light" href="catalog.html">Открыть каталог</a>
+          <a class="btn btn--primary" href="calculator.html">Открыть калькулятор</a>
+          <a class="btn btn--light" href="compare.html">Сравнить модели</a>
         </div>
       </div>
     </section>
@@ -463,6 +467,6 @@
   </footer>
   <script src="vendor/bootstrap.bundle.min.js"></script>
   <script src="js/data.js?v=12"></script>
-  <script src="js/app.js?v=12"></script>
+  <script src="js/app.js?v=13"></script>
 </body>
 </html>

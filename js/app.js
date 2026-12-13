@@ -160,6 +160,15 @@ const syncCardButtons = () => {
   document.querySelectorAll('[data-compare-count]').forEach((node) => {
     node.textContent = String(compare.length);
   });
+
+  document.querySelectorAll('[data-fav-count]').forEach((node) => {
+    node.textContent = String(favorites.length);
+    node.hidden = favorites.length === 0;
+  });
+
+  document.querySelectorAll('.icon-btn--fav').forEach((link) => {
+    link.setAttribute('aria-label', `Избранное: ${favorites.length}`);
+  });
 };
 
 const bindCards = () => {
@@ -258,21 +267,46 @@ const buildSearch = () => {
 
   const render = (query) => {
     const value = query.trim().toLowerCase();
+    const base = window.location.pathname.includes('/models/') ? '../' : '';
+    const pages = [
+      { label: 'Каталог', href: `${base}catalog.html`, hint: 'Все модели и фильтры' },
+      { label: 'Сравнение', href: `${base}compare.html`, hint: 'До трёх моделей рядом' },
+      { label: 'Обзоры', href: `${base}reviews.html`, hint: 'Статьи о моделях' },
+      { label: 'Калькулятор', href: `${base}calculator.html`, hint: 'Стоимость владения' },
+      { label: 'Квиз', href: `${base}quiz.html`, hint: 'Подбор за две минуты' }
+    ];
     const models = (typeof MODELS !== 'undefined' ? MODELS : [])
       .filter((model) => !value || model.name.toLowerCase().includes(value))
       .slice(0, 8);
+    const matchedPages = pages.filter((page) => !value || page.label.toLowerCase().includes(value));
 
-    results.innerHTML = models.length
-      ? models.map((model) => `
+    const modelsHtml = models.length
+      ? `<li class="search-group">Модели</li>${models.map((model) => `
         <li>
-          <a class="search-result" href="models/${model.id}.html">
-            <span class="search-result__monogram">${model.monogram}</span>
+          <a class="search-result" href="${base}models/${model.id}.html">
+            <img class="search-result__thumb" src="${base}images/models/${model.id}.jpg" alt="" width="72" height="48">
             <span class="search-result__text">
               <span class="search-result__title">${model.name}</span>
               <span class="search-result__meta">${model.bodyName} · ${powerText(model)} · ${model.years}</span>
             </span>
           </a>
-        </li>`).join('')
+        </li>`).join('')}`
+      : '';
+
+    const pagesHtml = matchedPages.length
+      ? `<li class="search-group">Страницы</li>${matchedPages.map((page) => `
+        <li>
+          <a class="search-result" href="${page.href}">
+            <span class="search-result__text">
+              <span class="search-result__title">${page.label}</span>
+              <span class="search-result__meta">${page.hint}</span>
+            </span>
+          </a>
+        </li>`).join('')}`
+      : '';
+
+    results.innerHTML = modelsHtml || pagesHtml
+      ? modelsHtml + pagesHtml
       : '<li class="search-empty">Ничего не нашлось. Попробуйте другое название.</li>';
   };
 
@@ -298,6 +332,19 @@ const buildSearch = () => {
   });
 
   input.addEventListener('input', () => render(input.value));
+
+  input.addEventListener('keydown', (event) => {
+    const links = Array.from(results.querySelectorAll('a.search-result'));
+    if (!links.length) return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      links[0].click();
+    }
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      links[0].focus();
+    }
+  });
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !modal.hidden) close();

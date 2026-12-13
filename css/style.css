@@ -2599,3 +2599,58 @@ body {
     align-self: flex-start;
   }
 }
+/* Фотографии моделей */
+
+.card__media {
+  overflow: hidden;
+}
+
+.card__media-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__year {
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(7, 11, 20, 0.6);
+}
+
+.model-cover {
+  padding: 0;
+}
+
+.model-cover__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.search-result__thumb {
+  width: 72px;
+  height: 48px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.search-group {
+  padding: 10px 12px 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.icon-btn--fav .icon-btn__badge {
+  background: #e2564f;
+}

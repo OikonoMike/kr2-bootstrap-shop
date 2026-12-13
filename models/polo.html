@@ -13,7 +13,7 @@
     } catch (error) {}
   </script>
   <link rel="stylesheet" href="../vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="../css/style.css?v=20">
+  <link rel="stylesheet" href="../css/style.css?v=21">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -72,10 +72,15 @@
         </ul>
       </nav>
       <div class="site-header__actions">
-        <button class="icon-btn" type="button" aria-label="Поиск по сайту">
+        <a class="btn btn--primary btn--sm" href="../quiz.html">Подобрать авто</a>
+        <button class="icon-btn" type="button" aria-label="Поиск по сайту" data-search-open>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
         </button>
-        <a class="btn btn--primary btn--sm" href="../quiz.html">Подобрать авто</a>
+        <a class="icon-btn" href="../compare.html" aria-label="Сравнение автомобилей"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></a>
+        <a class="icon-btn icon-btn--badge icon-btn--fav" href="../account.html" aria-label="Избранное">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg>
+          <span class="icon-btn__badge" data-fav-count hidden>0</span>
+        </a>
         <button class="icon-btn icon-btn--badge" type="button" aria-label="Уведомления: 3 новых">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg>
           <span class="icon-btn__badge">3</span>
@@ -105,7 +110,7 @@
         <div class="row g-4 align-items-stretch">
           <div class="col-12 col-lg-7">
             <div class="model-cover">
-              <span class="model-cover__monogram">VP</span>
+              <img class="model-cover__img" src="../images/models/polo.jpg" alt="Volkswagen Polo" width="900" height="506">
               <span class="badge">Седан</span>
             </div>
           </div>
@@ -237,7 +242,7 @@
             <div class="col-12 col-md-6 col-lg-4">
               <article class="card h-100">
                 <div class="card__media" style="--media-a:#1d2b4a;--media-b:#3f6699">
-                  <span class="card__monogram">HS</span>
+                  <img class="card__media-img" src="../images/models/solaris.jpg" alt="Hyundai Solaris" width="900" height="506">
                   <span class="card__year">2017–2022</span>
                 </div>
                 <div class="card__body">
@@ -252,7 +257,7 @@
             <div class="col-12 col-md-6 col-lg-4">
               <article class="card h-100">
                 <div class="card__media" style="--media-a:#1d2b4a;--media-b:#3f6699">
-                  <span class="card__monogram">MS</span>
+                  <img class="card__media-img" src="../images/models/sclass.jpg" alt="Mercedes-Benz S-class W222" width="900" height="506">
                   <span class="card__year">2013–2020</span>
                 </div>
                 <div class="card__body">
@@ -267,7 +272,7 @@
             <div class="col-12 col-md-6 col-lg-4">
               <article class="card h-100">
                 <div class="card__media" style="--media-a:#1d2b4a;--media-b:#3f6699">
-                  <span class="card__monogram">B7</span>
+                  <img class="card__media-img" src="../images/models/bmw7.jpg" alt="BMW 7-серия G11" width="900" height="506">
                   <span class="card__year">2015–2022</span>
                 </div>
                 <div class="card__body">
@@ -325,7 +330,7 @@
   </footer>
 
   <script src="../js/data.js?v=12"></script>
-  <script src="../js/app.js?v=12"></script>
+  <script src="../js/app.js?v=13"></script>
   <script src="../vendor/bootstrap.bundle.min.js"></script>
 </body>
 </html>

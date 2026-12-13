@@ -13,7 +13,7 @@
     } catch (error) {}
   </script>
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -72,11 +72,15 @@
         </ul>
       </nav>
       <div class="site-header__actions">
+        <a class="btn btn--primary btn--sm" href="quiz.html">Подобрать авто</a>
         <button class="icon-btn" type="button" aria-label="Поиск по сайту" data-search-open>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
         </button>
         <a class="icon-btn" href="compare.html" aria-label="Сравнение автомобилей"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></a>
-        <a class="btn btn--primary btn--sm" href="quiz.html">Подобрать авто</a>
+        <a class="icon-btn icon-btn--badge icon-btn--fav" href="account.html" aria-label="Избранное">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg>
+          <span class="icon-btn__badge" data-fav-count hidden>0</span>
+        </a>
         <button class="icon-btn icon-btn--badge" type="button" aria-label="Уведомления: 3 новых">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.5 20a2 2 0 0 0 3 0"/></svg>
           <span class="icon-btn__badge">3</span>
@@ -154,7 +158,7 @@
         <div class="cards" data-catalog-grid>
           <article class="card" data-model="qashqai" data-model-card data-class="Кроссовер" data-body="SUV" data-drive="Передний / полный" data-year="2013" data-consumption="5.6">
             <div class="card__media" style="--media-a:#1d2b4a;--media-b:#3f6699">
-              <span class="card__monogram">NQ</span>
+              <img class="card__media-img" src="images/models/qashqai.jpg" alt="Nissan Qashqai" width="900" height="506">
               <span class="badge badge--popular">Популярное у читателей</span>
               <span class="card__year">2013 — н. в.</span>
             </div>
@@ -177,7 +181,7 @@
 
           <article class="card" data-model="polo" data-model-card data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2010" data-consumption="5.5">
             <div class="card__media" style="--media-a:#243447;--media-b:#4b6b8a">
-              <span class="card__monogram">VP</span>
+              <img class="card__media-img" src="images/models/polo.jpg" alt="Volkswagen Polo" width="900" height="506">
               <span class="badge badge--editor">Выбор редакции</span>
               <span class="card__year">2010–2020</span>
             </div>
@@ -200,7 +204,7 @@
 
           <article class="card" data-model="octavia" data-model-card data-class="Лифтбек" data-body="Лифтбек" data-drive="Передний" data-year="2013" data-consumption="4.4">
             <div class="card__media" style="--media-a:#2c3a2e;--media-b:#5d7f5a">
-              <span class="card__monogram">SO</span>
+              <img class="card__media-img" src="images/models/octavia.jpg" alt="Skoda Octavia" width="900" height="506">
               <span class="card__year">2013 — н. в.</span>
             </div>
             <div class="card__body">
@@ -222,7 +226,7 @@
 
           <article class="card" data-model="solaris" data-model-card data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2017" data-consumption="5.7">
             <div class="card__media" style="--media-a:#3a2a1f;--media-b:#8a5a34">
-              <span class="card__monogram">HS</span>
+              <img class="card__media-img" src="images/models/solaris.jpg" alt="Hyundai Solaris" width="900" height="506">
               <span class="card__year">2017–2022</span>
             </div>
             <div class="card__body">
@@ -244,7 +248,7 @@
 
           <article class="card" data-model="sclass" data-model-card data-class="Седан" data-body="Седан" data-drive="Задний / полный" data-year="2013" data-consumption="6.9">
             <div class="card__media" style="--media-a:#1a1a1a;--media-b:#4a4a4a">
-              <span class="card__monogram">MS</span>
+              <img class="card__media-img" src="images/models/sclass.jpg" alt="Mercedes-Benz S-class W222" width="900" height="506">
               <span class="card__year">2013–2020</span>
             </div>
             <div class="card__body">
@@ -266,7 +270,7 @@
 
           <article class="card" data-model="bmw7" data-model-card data-class="Седан" data-body="Седан" data-drive="Задний / полный" data-year="2015" data-consumption="5.9">
             <div class="card__media" style="--media-a:#1c2536;--media-b:#3c5a8a">
-              <span class="card__monogram">B7</span>
+              <img class="card__media-img" src="images/models/bmw7.jpg" alt="BMW 7-серия G11" width="900" height="506">
               <span class="card__year">2015–2022</span>
             </div>
             <div class="card__body">
@@ -288,7 +292,7 @@
 
           <article class="card" data-model="logan" data-model-card data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2014" data-consumption="5.8">
             <div class="card__media" style="--media-a:#2b2f3a;--media-b:#6b7280">
-              <span class="card__monogram">RL</span>
+              <img class="card__media-img" src="images/models/logan.jpg" alt="Renault Logan" width="900" height="506">
               <span class="card__year">2014–2022</span>
             </div>
             <div class="card__body">
@@ -310,7 +314,7 @@
 
           <article class="card" data-model="vesta" data-model-card data-class="Универсал" data-body="Универсал" data-drive="Передний" data-year="2018" data-consumption="6.5">
             <div class="card__media" style="--media-a:#3a1f24;--media-b:#8f4b4b">
-              <span class="card__monogram">LV</span>
+              <img class="card__media-img" src="images/models/vesta.jpg" alt="Lada Vesta Cross" width="900" height="506">
               <span class="badge badge--popular">Популярное у читателей</span>
               <span class="card__year">2018 — н. в.</span>
             </div>
@@ -333,7 +337,7 @@
 
           <article class="card" data-model="gtr" data-model-card data-class="Купе" data-body="Купе" data-drive="Полный" data-year="1999" data-consumption="11.8">
             <div class="card__media" style="--media-a:#1b2b3a;--media-b:#2f6f9e">
-              <span class="card__monogram">R34</span>
+              <img class="card__media-img" src="images/models/gtr.jpg" alt="Nissan Skyline GT-R R34" width="900" height="506">
               <span class="card__year">1999–2002</span>
             </div>
             <div class="card__body">
@@ -355,7 +359,7 @@
 
           <article class="card" data-model="prado" data-model-card data-class="Внедорожник" data-body="Внедорожник" data-drive="Полный" data-year="1998" data-consumption="11.0">
             <div class="card__media" style="--media-a:#2a2a1f;--media-b:#6b6b3a">
-              <span class="card__monogram">LC</span>
+              <img class="card__media-img" src="images/models/prado.jpg" alt="Toyota Land Cruiser Prado 100" width="900" height="506">
               <span class="card__year">1998–2009</span>
             </div>
             <div class="card__body">
@@ -377,7 +381,7 @@
 
           <article class="card" data-model="vaz2107" data-model-card data-class="Седан" data-body="Седан" data-drive="Задний" data-year="1982" data-consumption="7.8">
             <div class="card__media" style="--media-a:#33261c;--media-b:#8a6a4a">
-              <span class="card__monogram">07</span>
+              <img class="card__media-img" src="images/models/vaz2107.jpg" alt="ВАЗ 2107" width="900" height="506">
               <span class="card__year">1982–2012</span>
             </div>
             <div class="card__body">
@@ -399,7 +403,7 @@
 
           <article class="card" data-model="zeekr" data-model-card data-class="Гибридный SUV" data-body="SUV" data-drive="Полный" data-year="2025" data-consumption="2.0">
             <div class="card__media" style="--media-a:#101a2e;--media-b:#2b4f8a">
-              <span class="card__monogram">Z9</span>
+              <img class="card__media-img" src="images/models/zeekr.jpg" alt="Zeekr 9X Hyper" width="900" height="506">
               <span class="badge badge--new">Новинка</span>
               <span class="card__year">2025 — н. в.</span>
             </div>
@@ -470,6 +474,6 @@
   </footer>
   <script src="vendor/bootstrap.bundle.min.js"></script>
   <script src="js/data.js?v=12"></script>
-  <script src="js/app.js?v=12"></script>
+  <script src="js/app.js?v=13"></script>
 </body>
 </html>

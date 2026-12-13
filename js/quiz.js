@@ -138,7 +138,7 @@ if (quiz) {
     return `
       <article class="card">
         <div class="card__media" style="--media-a:#1d2b4a;--media-b:#3f6699">
-          <span class="card__monogram">${model.monogram}</span>
+          <img class="card__media-img" src="images/models/${model.id}.jpg" alt="${model.name}" width="900" height="506">
           <span class="badge badge--rank">${rank + 1} место · ${labels[rank]}</span>
           <span class="card__year">${model.years}</span>
         </div>
