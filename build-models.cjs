@@ -204,6 +204,7 @@ const footer = `<footer class="site-footer">
       <div class="site-footer__bottom">
         <p>© 2026 АвтоГид. Все права защищены.</p>
         <p><a href="../contacts.html#privacy">Политика конфиденциальности</a></p>
+        <p><a href="https://github.com/OikonoMike/kr2-bootstrap-shop#фотографии-моделей" target="_blank" rel="noopener">Фото моделей: Wikimedia Commons</a></p>
       </div>
     </div>
   </footer>`;
