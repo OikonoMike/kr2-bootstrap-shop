@@ -2795,3 +2795,22 @@ a.card__media {
   font-size: 14px;
   font-weight: 600;
 }
+/* Кнопки карточки: «Подробнее» и иконка сравнения рядом */
+
+.card__actions {
+  align-items: center;
+}
+
+.card__actions .compare-btn {
+  flex: 0 0 42px;
+  width: 42px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card__actions .compare-btn svg {
+  width: 18px;
+  height: 18px;
+}

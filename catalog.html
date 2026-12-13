@@ -13,7 +13,7 @@
     } catch (error) {}
   </script>
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css?v=24">
+  <link rel="stylesheet" href="css/style.css?v=25">
 </head>
 <body>
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
@@ -158,6 +158,7 @@
         <div class="cards" data-catalog-grid>
           <article class="card" data-model="qashqai" data-model-card data-class="Кроссовер" data-body="SUV" data-drive="Передний / полный" data-year="2013" data-consumption="5.6">
             <div class="card__media" style="--media-a:#1d2b4a;--media-b:#3f6699">
+              <button class="fav-btn" type="button" data-fav="qashqai" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
               <img class="card__media-img" src="images/models/qashqai.jpg" alt="Nissan Qashqai" width="900" height="506">
               <span class="badge badge--popular">Популярное у читателей</span>
               <span class="card__year">2013 — н. в.</span>
@@ -174,13 +175,15 @@
               </dl>
             </div>
             <div class="card__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-compare="qashqai">Сравнить</button>
-              <button class="fav-btn" type="button" data-fav="qashqai" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
+              <a class="btn btn--primary btn--sm" href="models/qashqai.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm compare-btn" type="button" data-compare="qashqai" aria-pressed="false" aria-label="Добавить в сравнение" title="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></button>
+              
             </div>
           </article>
 
           <article class="card" data-model="polo" data-model-card data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2010" data-consumption="5.5">
             <div class="card__media" style="--media-a:#243447;--media-b:#4b6b8a">
+              <button class="fav-btn" type="button" data-fav="polo" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
               <img class="card__media-img" src="images/models/polo.jpg" alt="Volkswagen Polo" width="900" height="506">
               <span class="badge badge--editor">Выбор редакции</span>
               <span class="card__year">2010–2020</span>
@@ -197,13 +200,15 @@
               </dl>
             </div>
             <div class="card__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-compare="polo">Сравнить</button>
-              <button class="fav-btn" type="button" data-fav="polo" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
+              <a class="btn btn--primary btn--sm" href="models/polo.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm compare-btn" type="button" data-compare="polo" aria-pressed="false" aria-label="Добавить в сравнение" title="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></button>
+              
             </div>
           </article>
 
           <article class="card" data-model="octavia" data-model-card data-class="Лифтбек" data-body="Лифтбек" data-drive="Передний" data-year="2013" data-consumption="4.4">
             <div class="card__media" style="--media-a:#2c3a2e;--media-b:#5d7f5a">
+              <button class="fav-btn" type="button" data-fav="octavia" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
               <img class="card__media-img" src="images/models/octavia.jpg" alt="Skoda Octavia" width="900" height="506">
               <span class="card__year">2013 — н. в.</span>
             </div>
@@ -219,13 +224,15 @@
               </dl>
             </div>
             <div class="card__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-compare="octavia">Сравнить</button>
-              <button class="fav-btn" type="button" data-fav="octavia" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
+              <a class="btn btn--primary btn--sm" href="models/octavia.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm compare-btn" type="button" data-compare="octavia" aria-pressed="false" aria-label="Добавить в сравнение" title="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></button>
+              
             </div>
           </article>
 
           <article class="card" data-model="solaris" data-model-card data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2017" data-consumption="5.7">
             <div class="card__media" style="--media-a:#3a2a1f;--media-b:#8a5a34">
+              <button class="fav-btn" type="button" data-fav="solaris" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
               <img class="card__media-img" src="images/models/solaris.jpg" alt="Hyundai Solaris" width="900" height="506">
               <span class="card__year">2017–2022</span>
             </div>
@@ -241,13 +248,15 @@
               </dl>
             </div>
             <div class="card__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-compare="solaris">Сравнить</button>
-              <button class="fav-btn" type="button" data-fav="solaris" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
+              <a class="btn btn--primary btn--sm" href="models/solaris.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm compare-btn" type="button" data-compare="solaris" aria-pressed="false" aria-label="Добавить в сравнение" title="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></button>
+              
             </div>
           </article>
 
           <article class="card" data-model="sclass" data-model-card data-class="Седан" data-body="Седан" data-drive="Задний / полный" data-year="2013" data-consumption="6.9">
             <div class="card__media" style="--media-a:#1a1a1a;--media-b:#4a4a4a">
+              <button class="fav-btn" type="button" data-fav="sclass" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
               <img class="card__media-img" src="images/models/sclass.jpg" alt="Mercedes-Benz S-class W222" width="900" height="506">
               <span class="card__year">2013–2020</span>
             </div>
@@ -263,13 +272,15 @@
               </dl>
             </div>
             <div class="card__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-compare="sclass">Сравнить</button>
-              <button class="fav-btn" type="button" data-fav="sclass" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
+              <a class="btn btn--primary btn--sm" href="models/sclass.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm compare-btn" type="button" data-compare="sclass" aria-pressed="false" aria-label="Добавить в сравнение" title="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></button>
+              
             </div>
           </article>
 
           <article class="card" data-model="bmw7" data-model-card data-class="Седан" data-body="Седан" data-drive="Задний / полный" data-year="2015" data-consumption="5.9">
             <div class="card__media" style="--media-a:#1c2536;--media-b:#3c5a8a">
+              <button class="fav-btn" type="button" data-fav="bmw7" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
               <img class="card__media-img" src="images/models/bmw7.jpg" alt="BMW 7-серия G11" width="900" height="506">
               <span class="card__year">2015–2022</span>
             </div>
@@ -285,13 +296,15 @@
               </dl>
             </div>
             <div class="card__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-compare="bmw7">Сравнить</button>
-              <button class="fav-btn" type="button" data-fav="bmw7" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
+              <a class="btn btn--primary btn--sm" href="models/bmw7.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm compare-btn" type="button" data-compare="bmw7" aria-pressed="false" aria-label="Добавить в сравнение" title="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></button>
+              
             </div>
           </article>
 
           <article class="card" data-model="logan" data-model-card data-class="Седан" data-body="Седан" data-drive="Передний" data-year="2014" data-consumption="5.8">
             <div class="card__media" style="--media-a:#2b2f3a;--media-b:#6b7280">
+              <button class="fav-btn" type="button" data-fav="logan" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
               <img class="card__media-img" src="images/models/logan.jpg" alt="Renault Logan" width="900" height="506">
               <span class="card__year">2014–2022</span>
             </div>
@@ -307,13 +320,15 @@
               </dl>
             </div>
             <div class="card__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-compare="logan">Сравнить</button>
-              <button class="fav-btn" type="button" data-fav="logan" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
+              <a class="btn btn--primary btn--sm" href="models/logan.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm compare-btn" type="button" data-compare="logan" aria-pressed="false" aria-label="Добавить в сравнение" title="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></button>
+              
             </div>
           </article>
 
           <article class="card" data-model="vesta" data-model-card data-class="Универсал" data-body="Универсал" data-drive="Передний" data-year="2018" data-consumption="6.5">
             <div class="card__media" style="--media-a:#3a1f24;--media-b:#8f4b4b">
+              <button class="fav-btn" type="button" data-fav="vesta" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
               <img class="card__media-img" src="images/models/vesta.jpg" alt="Lada Vesta Cross" width="900" height="506">
               <span class="badge badge--popular">Популярное у читателей</span>
               <span class="card__year">2018 — н. в.</span>
@@ -330,13 +345,15 @@
               </dl>
             </div>
             <div class="card__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-compare="vesta">Сравнить</button>
-              <button class="fav-btn" type="button" data-fav="vesta" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
+              <a class="btn btn--primary btn--sm" href="models/vesta.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm compare-btn" type="button" data-compare="vesta" aria-pressed="false" aria-label="Добавить в сравнение" title="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></button>
+              
             </div>
           </article>
 
           <article class="card" data-model="gtr" data-model-card data-class="Купе" data-body="Купе" data-drive="Полный" data-year="1999" data-consumption="11.8">
             <div class="card__media" style="--media-a:#1b2b3a;--media-b:#2f6f9e">
+              <button class="fav-btn" type="button" data-fav="gtr" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
               <img class="card__media-img" src="images/models/gtr.jpg" alt="Nissan Skyline GT-R R34" width="900" height="506">
               <span class="card__year">1999–2002</span>
             </div>
@@ -352,13 +369,15 @@
               </dl>
             </div>
             <div class="card__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-compare="gtr">Сравнить</button>
-              <button class="fav-btn" type="button" data-fav="gtr" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
+              <a class="btn btn--primary btn--sm" href="models/gtr.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm compare-btn" type="button" data-compare="gtr" aria-pressed="false" aria-label="Добавить в сравнение" title="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></button>
+              
             </div>
           </article>
 
           <article class="card" data-model="prado" data-model-card data-class="Внедорожник" data-body="Внедорожник" data-drive="Полный" data-year="1998" data-consumption="11.0">
             <div class="card__media" style="--media-a:#2a2a1f;--media-b:#6b6b3a">
+              <button class="fav-btn" type="button" data-fav="prado" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
               <img class="card__media-img" src="images/models/prado.jpg" alt="Toyota Land Cruiser Prado 100" width="900" height="506">
               <span class="card__year">1998–2009</span>
             </div>
@@ -374,13 +393,15 @@
               </dl>
             </div>
             <div class="card__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-compare="prado">Сравнить</button>
-              <button class="fav-btn" type="button" data-fav="prado" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
+              <a class="btn btn--primary btn--sm" href="models/prado.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm compare-btn" type="button" data-compare="prado" aria-pressed="false" aria-label="Добавить в сравнение" title="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></button>
+              
             </div>
           </article>
 
           <article class="card" data-model="vaz2107" data-model-card data-class="Седан" data-body="Седан" data-drive="Задний" data-year="1982" data-consumption="7.8">
             <div class="card__media" style="--media-a:#33261c;--media-b:#8a6a4a">
+              <button class="fav-btn" type="button" data-fav="vaz2107" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
               <img class="card__media-img" src="images/models/vaz2107.jpg" alt="ВАЗ 2107" width="900" height="506">
               <span class="card__year">1982–2012</span>
             </div>
@@ -396,13 +417,15 @@
               </dl>
             </div>
             <div class="card__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-compare="vaz2107">Сравнить</button>
-              <button class="fav-btn" type="button" data-fav="vaz2107" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
+              <a class="btn btn--primary btn--sm" href="models/vaz2107.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm compare-btn" type="button" data-compare="vaz2107" aria-pressed="false" aria-label="Добавить в сравнение" title="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></button>
+              
             </div>
           </article>
 
           <article class="card" data-model="zeekr" data-model-card data-class="Гибридный SUV" data-body="SUV" data-drive="Полный" data-year="2025" data-consumption="2.0">
             <div class="card__media" style="--media-a:#101a2e;--media-b:#2b4f8a">
+              <button class="fav-btn" type="button" data-fav="zeekr" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
               <img class="card__media-img" src="images/models/zeekr.jpg" alt="Zeekr 9X Hyper" width="900" height="506">
               <span class="badge badge--new">Новинка</span>
               <span class="card__year">2025 — н. в.</span>
@@ -419,8 +442,9 @@
               </dl>
             </div>
             <div class="card__actions">
-              <button class="btn btn--ghost btn--sm" type="button" data-compare="zeekr">Сравнить</button>
-              <button class="fav-btn" type="button" data-fav="zeekr" aria-pressed="false" aria-label="Добавить в избранное" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20.4 4.6 12.9a4.7 4.7 0 0 1 6.6-6.6l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.6L12 20.4Z"/></svg></button>
+              <a class="btn btn--primary btn--sm" href="models/zeekr.html">Подробнее</a>
+              <button class="btn btn--ghost btn--sm compare-btn" type="button" data-compare="zeekr" aria-pressed="false" aria-label="Добавить в сравнение" title="Сравнить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h13"/><path d="m14 6 3 3-3 3"/><path d="M20 15H7"/><path d="m10 12-3 3 3 3"/></svg></button>
+              
             </div>
           </article>
         </div>
@@ -475,6 +499,6 @@
   </footer>
   <script src="vendor/bootstrap.bundle.min.js"></script>
   <script src="js/data.js?v=12"></script>
-  <script src="js/app.js?v=14"></script>
+  <script src="js/app.js?v=15"></script>
 </body>
 </html>

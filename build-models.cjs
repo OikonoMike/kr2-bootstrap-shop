@@ -269,7 +269,7 @@ for (const model of models) {
     } catch (error) {}
   </script>
   <link rel="stylesheet" href="../vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="../css/style.css?v=24">
+  <link rel="stylesheet" href="../css/style.css?v=25">
 </head>
 <body>
   ${sprite}
@@ -411,7 +411,7 @@ ${relatedCards(model)}
   ${footer}
 
   <script src="../js/data.js?v=12"></script>
-  <script src="../js/app.js?v=14"></script>
+  <script src="../js/app.js?v=15"></script>
   <script src="../vendor/bootstrap.bundle.min.js"></script>
 </body>
 </html>

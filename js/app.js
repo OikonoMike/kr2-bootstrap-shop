@@ -153,8 +153,9 @@ const syncCardButtons = () => {
   document.querySelectorAll('[data-compare]').forEach((button) => {
     const active = compare.includes(button.dataset.compare);
     button.classList.toggle('is-active', active);
-    button.textContent = active ? 'В сравнении' : 'Сравнить';
     button.setAttribute('aria-pressed', String(active));
+    button.setAttribute('aria-label', active ? 'Убрать из сравнения' : 'Добавить в сравнение');
+    button.setAttribute('title', active ? 'В сравнении' : 'Сравнить');
   });
 
   document.querySelectorAll('[data-compare-count]').forEach((node) => {
