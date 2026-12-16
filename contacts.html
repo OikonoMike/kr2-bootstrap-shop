@@ -13,7 +13,7 @@
     } catch (error) {}
   </script>
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css?v=25">
+  <link rel="stylesheet" href="css/style.css?v=26">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -112,24 +112,12 @@
           <div class="panel">
             <h2 class="panel__title">Как нас найти</h2>
             <div class="panel__body">
-              <div class="contact-list">
-                <div class="contact-item">
-                  <p class="contact-item__label">Адрес</p>
-                  <p class="contact-item__value">Москва, проспект Вернадского, 78</p>
-                </div>
-                <div class="contact-item">
-                  <p class="contact-item__label">Телефон</p>
-                  <p class="contact-item__value"><a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
-                </div>
-                <div class="contact-item">
-                  <p class="contact-item__label">Часы работы</p>
-                  <p class="contact-item__value">Пн–Пт, 10:00–19:00</p>
-                </div>
-                <div class="contact-item">
-                  <p class="contact-item__label">Почта</p>
-                  <p class="contact-item__value"><a href="mailto:hello@autogid.example">hello@autogid.example</a></p>
-                </div>
-              </div>
+              <ul class="contact-list contact-list--icons">
+                <li class="contact-line"><svg class="contact-line__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Москва, проспект Вернадского, 78</span></li>
+                <li class="contact-line"><svg class="contact-line__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6.4 3.5h3l1.5 3.7-2 1.4a10 10 0 0 0 5.5 5.5l1.4-2 3.7 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.4 5.7a2 2 0 0 1 2-2.2Z"/></svg><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+                <li class="contact-line"><svg class="contact-line__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span>Пн–Пт, 10:00–19:00</span></li>
+                <li class="contact-line"><svg class="contact-line__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:hello@autogid.example">hello@autogid.example</a></li>
+              </ul>
               <div class="filters__actions">
                 <a class="btn btn--ghost btn--sm" href="reviews.html">Читать обзоры</a>
                 <a class="btn btn--ghost btn--sm" href="catalog.html">Открыть каталог</a>
@@ -137,6 +125,19 @@
             </div>
           </div>
         </div>
+
+
+        <section class="panel contact-map-panel">
+          <h2 class="panel__title">Мы на карте</h2>
+          <div class="contact-map">
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%92%D0%B5%D1%80%D0%BD%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2078&z=16"
+              title="Яндекс Карта: АвтоГид, Москва, проспект Вернадского, 78"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </section>
 
         <div class="faq" style="margin-top:32px">
           <details open>
